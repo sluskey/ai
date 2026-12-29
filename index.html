@@ -21,7 +21,7 @@
       --purple-light: #F5F3FF;
       --orange: #FB8500;
       --dark: #1E293B;
-      --slate: #475569;
+      --slate: #334155;
       --bg: #F8FAFC;
       --card: #FFFFFF;
       --radius-lg: 24px;
@@ -42,7 +42,7 @@
         radial-gradient(#CBD5E1 0.9px, transparent 0.9px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
       color: var(--dark);
-      line-height: 1.6;
+      line-height: 1.74;
       overflow-x: hidden;
     }
 
@@ -118,6 +118,31 @@
     .nav-links a:hover {
       background: var(--gold);
       transform: translateY(-2px);
+    }
+
+    .nav-font-group {
+      display: inline-flex;
+      align-items: center;
+      background: #F1F5F9;
+      border: 2px solid var(--dark);
+      border-radius: 999px;
+      padding: 0.14rem 0.28rem;
+      gap: 0.18rem;
+    }
+    .nf-btn {
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 0.2rem 0.5rem;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--dark);
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .nf-btn.active {
+      background: var(--dark);
+      color: #FEF08A;
     }
 
     .hud-score {
@@ -320,10 +345,11 @@
     }
 
     .hero-sub {
-      font-size: 1.06rem;
+      font-size: 1.14rem;
       color: var(--slate);
-      font-weight: 500;
-      margin-bottom: 1.5rem;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 1.55rem;
     }
 
     .hero-sub strong {
@@ -575,8 +601,9 @@
     .sec-head p {
       color: var(--slate);
       font-weight: 600;
-      font-size: 0.94rem;
-      margin-top: 0.2rem;
+      font-size: 1.04rem;
+      margin-top: 0.25rem;
+      line-height: 1.7;
     }
 
     .toolbar {
@@ -760,25 +787,26 @@
     }
 
     .lesson-desc {
-      font-size: 0.9rem;
+      font-size: 0.96rem;
       color: var(--slate);
-      margin-bottom: 0.8rem;
+      line-height: 1.68;
+      margin-bottom: 0.85rem;
       flex: 1;
     }
 
     .chip-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.95rem;
+      gap: 0.38rem;
+      margin-bottom: 1rem;
     }
 
     .chip {
       background: #F1F5F9;
       border: 1.8px solid var(--dark);
       border-radius: 999px;
-      padding: 0.18rem 0.65rem;
-      font-size: 0.78rem;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--dark);
     }
@@ -1234,8 +1262,8 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .photo-body h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 0.3rem; line-height: 1.32; }
-    .photo-body p { font-size: 0.85rem; color: var(--slate); }
+    .photo-body h4 { font-size: 1.06rem; font-weight: 900; margin-bottom: 0.32rem; line-height: 1.35; }
+    .photo-body p { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
 
     .albums-grid {
       display: grid;
@@ -1490,17 +1518,25 @@
       </div>
     </a>
     <nav class="nav-links">
+      <a href="115錦和AI教學成果簡報版.html" style="background:#FFE4E6; border:2px solid var(--dark);">📽️ 成果簡報</a>
       <a href="#lessons">📚 教案成果</a>
       <a href="#worksheets">📝 講義與數據</a>
       <a href="#interactive">🎰 AI 扭蛋</a>
       <a href="#gallery">📸 活動照片館</a>
       <a href="#quiz">🎮 AI 小挑戰</a>
     </nav>
-    <button class="hud-score" onclick="openRankModal()" title="點擊查看探索徽章">
-      <span class="coin">🪙</span>
-      <span id="hudPoints">0</span> 點
-      <span class="hud-rank" id="hudRank">AI 探索新手</span>
-    </button>
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <div class="nav-font-group" title="調整頁面字體大小">
+        <button class="nf-btn" onclick="setPageFont(16, this)">A-</button>
+        <button class="nf-btn active" onclick="setPageFont(18, this)">標準</button>
+        <button class="nf-btn" onclick="setPageFont(20, this)">A+</button>
+      </div>
+      <button class="hud-score" onclick="openRankModal()" title="點擊查看探索徽章">
+        <span class="coin">🪙</span>
+        <span id="hudPoints">0</span> 點
+        <span class="hud-rank" id="hudRank">AI 探索新手</span>
+      </button>
+    </div>
   </header>
 
   <!-- ================= TOP PORTAL HUB (7 CATEGORIES) ================= -->
@@ -1511,7 +1547,11 @@
           <span class="portal-badge">⚡ 快速入口</span>
           <h2>七大數位與 AI 教學計畫・活動實況專區</h2>
         </div>
-        <button class="btn-cloud-master" onclick="jumpToSection('lessons')">📚 瀏覽教師教案總覽</button>
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+          <a class="btn-cloud-master" style="background:#FF5E7E; color:#fff; box-shadow:0 4px 0 #9F1239;" href="115錦和AI教學成果簡報版.html">📽️ 10 頁成果簡報（滿版）</a>
+          <a class="btn-cloud-master" style="background:#06D6A0; color:var(--dark); box-shadow:0 4px 0 #065F46;" href="115錦和AI教學成果簡報.pdf" target="_blank">📥 下載簡報 PDF</a>
+          <button class="btn-cloud-master" onclick="jumpToSection('lessons')">📚 瀏覽教師教案總覽</button>
+        </div>
       </div>
       <div class="seven-buttons-grid">
         <button class="folder-btn fb-1" onclick="jumpGalleryCat('C1')"><span class="f-num">01</span><span class="f-icon">☁️</span>教師社群<br>雲世代</button>
@@ -1555,9 +1595,10 @@
       </div>
 
       <div class="hero-cta-group">
-        <a href="#lessons" class="btn-pop btn-primary" onclick="addPoints(3)">🎯 探索教師教案</a>
-        <a href="#interactive" class="btn-pop btn-secondary" onclick="addPoints(3)">🎰 試玩 AI 工具扭蛋</a>
-        <a href="#quiz" class="btn-pop btn-pink" onclick="addPoints(2)">🎮 Kahoot 小挑戰</a>
+        <a href="115錦和AI教學成果簡報版.html" class="btn-pop btn-pink" onclick="addPoints(3)">📽️ 觀看 10 頁成果簡報</a>
+        <a href="115錦和AI教學成果簡報.pdf" target="_blank" class="btn-pop btn-primary" onclick="addPoints(3)">📥 下載簡報 PDF</a>
+        <a href="#lessons" class="btn-pop btn-secondary" onclick="addPoints(3)">🎯 探索教師教案</a>
+        <a href="#interactive" class="btn-pop btn-green" onclick="addPoints(3)">🎰 試玩 AI 工具扭蛋</a>
       </div>
     </div>
 
@@ -2280,6 +2321,11 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
     function openRankModal() { document.getElementById('rankModal').classList.add('open'); }
+    function setPageFont(px, btn) {
+      document.documentElement.style.fontSize = px + 'px';
+      document.querySelectorAll('.nf-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
     function openPrivacyModal() { document.getElementById('privacyModal').classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function jumpToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }

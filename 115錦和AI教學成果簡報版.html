@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115錦和AI教學成果簡報版｜新北市立錦和高中 10 頁滿版成果簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #0F172A;
+      --navy: #1E293B;
+      --slate: #334155;
+      --gold: #FFB703;
+      --gold-light: #FEF08A;
+      --pink: #FF3366;
+      --pink-bg: #FFF0F3;
+      --blue: #0096C7;
+      --blue-bg: #E0F2FE;
+      --green: #059669;
+      --green-bg: #D1FAE5;
+      --purple: #7C3AED;
+      --purple-bg: #F3E8FF;
+      --orange: #EA580C;
+      --orange-bg: #FFEDD5;
+      --font-scale: 1;
+    }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0F172A;
+      color: var(--dark);
+      user-select: none;
+    }
+
+    /* ================= TOP PRESENTER BAR (50px) ================= */
+    .presenter-top {
+      height: 50px;
+      background: #0F172A;
+      border-bottom: 2.5px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1vw;
+      gap: 0.5vw;
+      color: #fff;
+      z-index: 100;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .top-left { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 0.84rem;
+      text-decoration: none;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 0 #B45309;
+      transition: transform 0.15s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-home:hover { transform: translateY(-2px); background: #FDE047; }
+    .deck-brand {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #FEF08A;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .slide-dots { display: flex; align-items: center; gap: 0.28rem; flex-shrink: 0; }
+    .s-dot {
+      background: #1E293B;
+      color: #CBD5E1;
+      border: 2px solid #475569;
+      border-radius: 8px;
+      padding: 0.24rem 0.52rem;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .s-dot:hover { background: #334155; color: #fff; border-color: #94A3B8; }
+    .s-dot.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(255, 51, 102, 0.7);
+    }
+    .top-right { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .tool-btn {
+      background: #1E293B;
+      color: #fff;
+      border: 2px solid #64748B;
+      border-radius: 999px;
+      padding: 0.32rem 0.75rem;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .tool-btn:hover { background: #334155; border-color: var(--gold); color: var(--gold-light); }
+    .font-control-group {
+      display: inline-flex;
+      align-items: center;
+      background: #1E293B;
+      border: 2px solid #64748B;
+      border-radius: 999px;
+      padding: 0.14rem 0.32rem;
+      gap: 0.22rem;
+      white-space: nowrap;
+    }
+    .f-scale-btn {
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 1.5px solid #475569;
+      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .f-scale-btn:hover { color: #fff; background: #334155; border-color: var(--gold); }
+    .f-scale-btn.active { background: var(--gold); color: var(--dark); border-color: #fff; }
+
+    /* ================= FULL-SCREEN LANDSCAPE STAGE ================= */
+    .slide-stage {
+      width: 100vw;
+      height: calc(100vh - 96px);
+      position: relative;
+      overflow: hidden;
+      background: #FFFDF7;
+      background-image: radial-gradient(#CBD5E1 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 1.6vh 2vw 1.4vh;
+      display: none;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 1.2vh;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(24px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .slide.active { display: grid; opacity: 1; transform: translateX(0); }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1vw;
+      border-bottom: 3.5px solid var(--dark);
+      padding-bottom: 0.9vh;
+      flex-shrink: 0;
+    }
+    .slide-title-group { display: flex; align-items: center; gap: 0.8vw; min-width: 0; }
+    .slide-num-badge {
+      background: var(--dark);
+      color: var(--gold);
+      font-family: 'Fredoka', sans-serif;
+      font-size: calc(min(1.3vw, 2.3vh) * var(--font-scale));
+      font-weight: 700;
+      padding: 0.4vh 0.85vw;
+      border-radius: 12px;
+      border: 2.5px solid var(--gold);
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .slide-main-title {
+      font-size: calc(min(2.1vw, 3.6vh) * var(--font-scale));
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slide-main-title .hl {
+      background: linear-gradient(180deg, transparent 58%, #FEF08A 58%);
+      padding: 0 0.2rem;
+    }
+    .slide-pillar-tag {
+      font-size: calc(min(0.95vw, 1.75vh) * var(--font-scale));
+      font-weight: 900;
+      padding: 0.42vh 0.95vw;
+      border-radius: 999px;
+      border: 2.5px solid var(--dark);
+      box-shadow: 3px 3px 0 var(--dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Slide Body Layouts */
+    .slide-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 1.5vw;
+      min-height: 0;
+      height: 100%;
+    }
+    .slide-body.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .slide-body.wide-left { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+
+    .text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vh;
+      min-height: 0;
+      justify-content: center;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--dark);
+      padding: 1.3vh 1.3vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65vh;
+    }
+    .info-card.pink { background: var(--pink-bg); }
+    .info-card.blue { background: var(--blue-bg); }
+    .info-card.green { background: var(--green-bg); }
+    .info-card.purple { background: var(--purple-bg); }
+    .info-card.orange { background: var(--orange-bg); }
+    .info-card.dark-card { background: var(--navy); color: #fff; box-shadow: 5px 5px 0 var(--gold); }
+
+    .card-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--dark);
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: calc(min(0.95vw, 1.65vh) * var(--font-scale));
+      padding: 0.22vh 0.75vw;
+      border-radius: 999px;
+    }
+    .info-card h3 {
+      font-size: calc(min(1.42vw, 2.5vh) * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.28;
+    }
+    .info-card p, .info-card li {
+      font-size: calc(min(1.08vw, 1.95vh) * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .info-card.dark-card p, .info-card.dark-card li { color: #E2E8F0; }
+    .info-card ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.45vh; }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1vh 1vw;
+    }
+    .kpi-mini {
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--dark);
+      padding: 1.1vh 1vw;
+      display: flex;
+      align-items: center;
+      gap: 0.8vw;
+    }
+    .kpi-mini .num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: calc(min(2vw, 3.4vh) * var(--font-scale));
+      font-weight: 700;
+      color: var(--pink);
+      line-height: 1;
+    }
+    .kpi-mini .lbl {
+      font-size: calc(min(0.98vw, 1.78vh) * var(--font-scale));
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.45vw; }
+    .chip {
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 999px;
+      padding: 0.25vh 0.7vw;
+      font-size: calc(min(0.92vw, 1.65vh) * var(--font-scale));
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    /* Photos Grid */
+    .photos-col {
+      display: grid;
+      gap: 1.1vh;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+    }
+    .photos-col.grid-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .photos-col.grid-1-top-2-bot {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+    .photos-col.grid-1-top-2-bot .photo-card:first-child { grid-column: 1 / -1; }
+    .photos-col.grid-2-rows {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .photos-col.grid-doc-plus-photo {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .photo-card {
+      position: relative;
+      background: #0F172A;
+      border: 3px solid var(--dark);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--dark);
+      overflow: hidden;
+      cursor: pointer;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .photo-card.contain img {
+      object-fit: contain;
+      background: #F1F5F9;
+      padding: 6px;
+    }
+    .photo-card:hover img { transform: scale(1.03); }
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+      font-size: calc(min(0.95vw, 1.7vh) * var(--font-scale));
+      padding: 0.28vh 0.72vw;
+      border-radius: 999px;
+      border: 2px solid var(--dark);
+      box-shadow: 2px 2px 0 var(--dark);
+      z-index: 2;
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      background: linear-gradient(0deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.75) 75%, transparent 100%);
+      color: #fff;
+      padding: 1.8vh 0.9vw 0.65vh;
+      font-weight: 900;
+      font-size: calc(min(1vw, 1.8vh) * var(--font-scale));
+      z-index: 2;
+    }
+
+    /* Speaker Bar */
+    .speaker-bar {
+      background: linear-gradient(90deg, #1E293B 0%, #0F172A 100%);
+      color: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 14px;
+      padding: 0.75vh 1.2vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+      box-shadow: 4px 4px 0 var(--gold);
+    }
+    .speaker-quote {
+      font-size: calc(min(1.12vw, 2vh) * var(--font-scale));
+      font-weight: 900;
+      color: #FEF08A;
+    }
+    .speaker-tag {
+      background: #fff;
+      color: var(--dark);
+      font-weight: 900;
+      font-size: calc(min(0.9vw, 1.65vh) * var(--font-scale));
+      padding: 0.28vh 0.85vw;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    /* Bottom Presenter Bar (46px) */
+    .presenter-bottom {
+      height: 46px;
+      background: #0F172A;
+      border-top: 2.5px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5vw;
+      color: #fff;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #1E293B;
+      border-radius: 999px;
+      margin: 0 1.5vw;
+      overflow: hidden;
+      border: 1.5px solid #475569;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--gold), #06D6A0);
+      transition: width 0.25s ease;
+    }
+    .nav-btn {
+      background: var(--gold);
+      color: var(--dark);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 0.28rem 1rem;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #FDE047; }
+
+    /* Lightbox */
+    .lb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lb-backdrop.open { display: flex; }
+    .lb-inner {
+      background: #0F172A;
+      border: 4px solid #fff;
+      border-radius: 20px;
+      padding: 1rem;
+      max-width: 92vw;
+      max-height: 90vh;
+      text-align: center;
+      color: #fff;
+    }
+    .lb-inner img { max-width: 86vw; max-height: 76vh; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto; }
+
+    /* ================= PRINT TO PDF (10 LANDSCAPE PAGES) ================= */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #FFFDF7 !important;
+      }
+      .presenter-top, .presenter-bottom, .lb-backdrop { display: none !important; }
+      .slide-stage {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: none !important;
+      }
+      .slide {
+        position: relative !important;
+        display: grid !important;
+        opacity: 1 !important;
+        transform: none !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        padding: 0.28in 0.36in !important;
+        page-break-after: always;
+        break-after: page;
+        background-color: #FFFDF7 !important;
+        background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px) !important;
+        background-size: 24px 24px !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PRESENTER BAR -->
+  <header class="presenter-top">
+    <div class="top-left">
+      <a href="index.html" class="btn-home">🏠 回成果主頁</a>
+      <span class="deck-brand">📽️ 115 錦和 AI 教學成果簡報</span>
+    </div>
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="top-right">
+      <div class="font-control-group">
+        <button class="f-scale-btn" onclick="setFontScale(0.9)">A-</button>
+        <button class="f-scale-btn active" id="fDef" onclick="setFontScale(1)">100%</button>
+        <button class="f-scale-btn" onclick="setFontScale(1.12)">A+</button>
+      </div>
+      <a class="tool-btn" href="115錦和AI教學成果簡報.pdf" target="_blank">📥 下載 PDF</a>
+      <button class="tool-btn" onclick="window.print()">🖨️ 列印</button>
+      <button class="tool-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+    </div>
+  </header>
+
+  <!-- SLIDE STAGE -->
+  <main class="slide-stage">
+
+    <!-- SLIDE 1: 封面與總覽 -->
+    <section class="slide active">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">01 / 10</span>
+          <h1 class="slide-main-title">錦和 AI 教學，<span class="hl">共學・創思・賦能！</span>115 學年度成果總覽</h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--gold);">新北市立錦和高級中學</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card pink">
+            <span class="card-kicker">🚀 核心願景｜從被動複製走向 AI 主導與共創</span>
+            <h3>結合「四學模式 × 跨科實作 × 實證數據」打造高中職與國中部 AI 教學典範</h3>
+            <p>整合國文、英語、歷史、地理、自然與數學跨科教師能量，從課堂教案、分組學習單到公開觀課與教師增能研習，全面落實以學生為中心的 AI 素養教育。</p>
+          </div>
+          <div class="kpi-grid-4">
+            <div class="kpi-mini"><div class="num">6 份</div><div class="lbl">跨領域教師精選教案<br><span style="font-size:0.8em;color:#475569;">含教育部績優獲獎教案</span></div></div>
+            <div class="kpi-mini"><div class="num">5 組 + 4 份</div><div class="lbl">WSQ 講義＆前後測統計<br><span style="font-size:0.8em;color:#475569;">匿名化班級成效追蹤</span></div></div>
+            <div class="kpi-mini"><div class="num">24 場</div><div class="lbl">不重複研習與公開觀課<br><span style="font-size:0.8em;color:#475569;">涵蓋 7 大數位教學計畫</span></div></div>
+            <div class="kpi-mini"><div class="num">906+</div><div class="lbl">去重實況照片與 21 影片<br><span style="font-size:0.8em;color:#475569;">完整記錄師生共學歷程</span></div></div>
+          </div>
+          <div class="info-card dark-card">
+            <h3>三大成果主軸：A 教案設計 × I 講義數據 × E 活動實況</h3>
+            <p>不僅展示課堂作品，更透過前後測量化數據與教師共備社群，驗證 AI 導入對學生高階思辨與自主學習的正向影響。</p>
+          </div>
+        </div>
+        <div class="photos-col grid-2x2">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev17_2.jpg" alt=""><span class="photo-badge">典範公開觀課</span><div class="photo-caption">陳維倫老師《AI 虛擬主播》公開觀課</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev08_2.jpg" alt=""><span class="photo-badge">AI 導入示範</span><div class="photo-caption">章世宣老師《Festival Exhibition》觀課</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev10_1.jpg" alt=""><span class="photo-badge">AIBook 計畫</span><div class="photo-caption">葉孟秀老師《生活中的故事地圖》</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev01_1.jpg" alt=""><span class="photo-badge">雲世代社群</span><div class="photo-caption">1150908 雲世代期初會議暨研習</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">💡 報告引言：讓 AI 成為每位師生的「學習鷹架」與「創意放大器」，而非取代思考的捷徑！</span>
+        <span class="speaker-tag">115 學年度・錦和 AI 成果</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 推動架構與四學模式 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">02 / 10</span>
+          <h1 class="slide-main-title">推動藍圖：<span class="hl">七大計畫矩陣 × 四學 AI 工作流</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--blue-bg);">系統化課程設計</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card blue">
+            <span class="card-kicker">🧭 四學模式 × AI 導入關鍵節點</span>
+            <ul>
+              <li><strong>🧑‍💻 課前自學：</strong>預習文本、因材網前測診斷、VR 範例觀摩，建立提問素養。</li>
+              <li><strong>🤝 組內共學：</strong>小組先擬初稿，再以因材網 AI 學伴／ChatGPT／Gemini 協作與交叉查核。</li>
+              <li><strong>🎤 組間互學：</strong>5 組拼圖發表、生命史沙龍、Padlet／HiTeach 作品展示與同儕互評。</li>
+              <li><strong>🧑‍🏫 教師導學：</strong>倫理把關、前後測成效追蹤、AI 採納決策反思與結構化總結。</li>
+            </ul>
+          </div>
+          <div class="info-card green">
+            <span class="card-kicker">🌐 七大數位與 AI 教學計畫全景</span>
+            <div class="chip-wrap">
+              <span class="chip">01 教師社群雲世代 (7場)</span>
+              <span class="chip">02 AI 導入示範教學</span>
+              <span class="chip">03 AIBook 示範計畫 (7場)</span>
+              <span class="chip">04 智慧學習典範學校</span>
+              <span class="chip">05 行政團隊 AI 研習</span>
+              <span class="chip">06 元宇宙沉浸式 (3場)</span>
+              <span class="chip">07 數位教學活動 (2場)</span>
+            </div>
+          </div>
+        </div>
+        <div class="photos-col grid-1-top-2-bot">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev04_1.jpg" alt=""><span class="photo-badge">跨科教師社群</span><div class="photo-caption">數學、自然、英語三領域同步導入生成式 AI 與 Antigravity</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev16_1.jpg" alt=""><span class="photo-badge">B3 數位指引</span><div class="photo-caption">數位指引教學培力工作坊（公開場）</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev20_1.jpg" alt=""><span class="photo-badge">沉浸式研習</span><div class="photo-caption">VR 虛擬實境設備與跨校授課交流</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🔑 核心原則：先「人機分工」再「人際共學」，讓每一個教學階段都有明確的數位鷹架！</span>
+        <span class="speaker-tag">四學模式實踐</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 黃至渝團隊獲獎教案 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">03 / 10</span>
+          <h1 class="slide-main-title">🏆 教育部績優教案：<span class="hl">〈岳陽樓記〉SEL 有感寫作</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--gold);">115 年教育部績優獲獎</span>
+      </div>
+      <div class="slide-body wide-left">
+        <div class="text-col">
+          <div class="info-card pink">
+            <span class="card-kicker">👩‍🏫 跨校共備團隊｜北一女中 郭碧娟 × 新店高中 李菁菁 × 錦和高中 黃至渝</span>
+            <h3>以經典古文結合 115 學測情意題「換位思考：隔在我們之間的種種」</h3>
+            <ul>
+              <li><strong>閱讀理解鷹架：</strong>運用 <strong>5W1H</strong> 策略精讀范仲淹〈岳陽樓記〉與滕宗諒求記脈絡，體會貶謫文人的同理與寬慰。</li>
+              <li><strong>SEL 社會情緒學習：</strong>引導學生覺察情緒、實踐跨立場換位思考，化解師生與同儕間的隔閡。</li>
+              <li><strong>寫作鷹架 × AI 小家教：</strong>結合 <strong>WOW 故事檢核表</strong>與 <strong>ORID 焦點討論</strong>，再由 AI 小家教提供個別化文字修潤與回饋。</li>
+            </ul>
+          </div>
+          <div class="info-card dark-card">
+            <h3>62 頁完整實作教案：兼具古典文學深度、情意寫作溫度與 AI 賦能效率</h3>
+            <div class="chip-wrap" style="margin-top:0.4vh;">
+              <span class="chip">SEL 換位思考</span>
+              <span class="chip">5W1H 精讀</span>
+              <span class="chip">ORID 反思</span>
+              <span class="chip">AI 寫作小家教</span>
+              <span class="chip">因材網前後測</span>
+            </div>
+          </div>
+        </div>
+        <div class="photos-col grid-2-rows">
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/lesson_huang.jpg" alt=""><span class="photo-badge">教案封面（62頁）</span><div class="photo-caption">《SEL 有感寫作：〈岳陽樓記〉裡的換位思考》</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev23_2.jpg" alt=""><span class="photo-badge">高中國文數位教學</span><div class="photo-caption">結合數位學習平臺提升閱讀理解與表達力</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🌟 教案亮點：在有限課堂時間裡，用 AI 小家教照顧到每位學生的個別化寫作修改需求！</span>
+        <span class="speaker-tag">績優獲獎實證</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 因材網前後測實證數據 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">04 / 10</span>
+          <h1 class="slide-main-title">📊 實證成效：<span class="hl">因材網「生活常識」前後測顯著躍升</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--green-bg);">🔒 去識別化統計數據</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card dark-card">
+            <span class="card-kicker" style="background:var(--gold);color:var(--dark);">📈 203 班 ＆ 209 班 首次節點平均答對率</span>
+            <svg viewBox="0 0 560 250" style="width:100%; height:auto; margin-top:0.5vh;">
+              <line x1="50" y1="200" x2="540" y2="200" stroke="#475569" stroke-width="2"/>
+              <line x1="50" y1="155" x2="540" y2="155" stroke="#334155" stroke-dasharray="4 4"/>
+              <line x1="50" y1="110" x2="540" y2="110" stroke="#334155" stroke-dasharray="4 4"/>
+              <line x1="50" y1="65" x2="540" y2="65" stroke="#334155" stroke-dasharray="4 4"/>
+              <line x1="50" y1="20" x2="540" y2="20" stroke="#334155" stroke-dasharray="4 4"/>
+              <text x="42" y="204" fill="#94A3B8" font-size="13" text-anchor="end">0%</text>
+              <text x="42" y="159" fill="#94A3B8" font-size="13" text-anchor="end">25%</text>
+              <text x="42" y="114" fill="#94A3B8" font-size="13" text-anchor="end">50%</text>
+              <text x="42" y="69" fill="#94A3B8" font-size="13" text-anchor="end">75%</text>
+              <text x="42" y="24" fill="#94A3B8" font-size="13" text-anchor="end">100%</text>
+              <!-- 203 首次 -->
+              <rect x="75" y="100" width="42" height="100" rx="6" fill="#00A8E8" stroke="#fff" stroke-width="1.5"/>
+              <text x="96" y="93" fill="#BAE6FD" font-size="13" font-weight="900" text-anchor="middle">55.7%</text>
+              <rect x="125" y="76" width="42" height="124" rx="6" fill="#06D6A0" stroke="#fff" stroke-width="1.5"/>
+              <text x="146" y="69" fill="#A7F3D0" font-size="13" font-weight="900" text-anchor="middle">68.9%</text>
+              <text x="121" y="222" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">203 首次</text>
+              <text x="121" y="240" fill="#FDE047" font-size="13" font-weight="900" text-anchor="middle">+13.2%</text>
+              <!-- 203 最近 -->
+              <rect x="195" y="64" width="42" height="136" rx="6" fill="#00A8E8" stroke="#fff" stroke-width="1.5"/>
+              <text x="216" y="57" fill="#BAE6FD" font-size="13" font-weight="900" text-anchor="middle">75.3%</text>
+              <rect x="245" y="64" width="42" height="136" rx="6" fill="#06D6A0" stroke="#fff" stroke-width="1.5"/>
+              <text x="266" y="57" fill="#A7F3D0" font-size="13" font-weight="900" text-anchor="middle">75.7%</text>
+              <text x="241" y="222" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">203 最近</text>
+              <text x="241" y="240" fill="#FDE047" font-size="13" font-weight="900" text-anchor="middle">+0.4%</text>
+              <!-- 209 首次 -->
+              <rect x="315" y="117" width="42" height="83" rx="6" fill="#00A8E8" stroke="#fff" stroke-width="1.5"/>
+              <text x="336" y="110" fill="#BAE6FD" font-size="13" font-weight="900" text-anchor="middle">46.1%</text>
+              <rect x="365" y="87" width="42" height="113" rx="6" fill="#06D6A0" stroke="#fff" stroke-width="1.5"/>
+              <text x="386" y="80" fill="#A7F3D0" font-size="13" font-weight="900" text-anchor="middle">62.9%</text>
+              <text x="361" y="222" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">209 首次</text>
+              <text x="361" y="240" fill="#FDE047" font-size="13" font-weight="900" text-anchor="middle">+16.8%</text>
+              <!-- 209 最近 -->
+              <rect x="435" y="105" width="42" height="95" rx="6" fill="#00A8E8" stroke="#fff" stroke-width="1.5"/>
+              <text x="456" y="98" fill="#BAE6FD" font-size="13" font-weight="900" text-anchor="middle">52.9%</text>
+              <rect x="485" y="79" width="42" height="121" rx="6" fill="#06D6A0" stroke="#fff" stroke-width="1.5"/>
+              <text x="506" y="72" fill="#A7F3D0" font-size="13" font-weight="900" text-anchor="middle">67.5%</text>
+              <text x="481" y="222" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">209 最近</text>
+              <text x="481" y="240" fill="#FDE047" font-size="13" font-weight="900" text-anchor="middle">+14.6%</text>
+            </svg>
+          </div>
+        </div>
+        <div class="text-col">
+          <div class="info-card green">
+            <span class="card-kicker">🎯 測驗節點涵蓋與學習表現分析</span>
+            <ul>
+              <li><strong>測驗知識節點：</strong>對聯（Be-Ⅴ-2-11-01）、題辭(一)（Be-Ⅴ-2-11-02）、歇後語（6-Ⅴ-5-11-43）。</li>
+              <li><strong>203 班（30人）：</strong>前測 23 人作答、後測 22 人作答；首次平均由 <strong>55.7% ➔ 68.9%（+13.2%）</strong>。</li>
+              <li><strong>209 班（34~35人）：</strong>前測 17 人作答、後測提升至 22 人；首次平均由 <strong>46.1% ➔ 62.9%（+16.8%）</strong>，最近一次達 <strong>+14.6%</strong>。</li>
+            </ul>
+          </div>
+          <div class="info-card blue">
+            <span class="card-kicker">🔒 個資去識別化處理原則</span>
+            <p>所有前後測原始報表（4 份 Excel）僅取班級整體匿名統計呈現於網頁與簡報，<strong>完全隱藏學生姓名</strong>，兼顧教學成效實證與個人資料保護。</p>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">📊 數據說話：兩班首次作答平均答對率雙雙提升逾 13%~16%，驗證數位診斷與補救有效！</span>
+        <span class="speaker-tag">2026/06 實測統計</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 國中英語 AI導入教學（章世宣） -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">05 / 10</span>
+          <h1 class="slide-main-title">🎃 AI 導入國中英語：<span class="hl">章世宣 節慶展覽 × WSQ 5組共學</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--orange-bg);">AI 導入教學示範</span>
+      </div>
+      <div class="slide-body">
+        <div class="text-col">
+          <div class="info-card orange">
+            <span class="card-kicker">📘 教案《Festival Exhibition》（819 班・7 節）</span>
+            <ul>
+              <li><strong>CoolEnglish AI 英文寫作助手：</strong>提供即時文法修訂、句構優化與詞彙建議。</li>
+              <li><strong>篇章口說評測系統：</strong>客觀診斷發音與語調，反覆練習消除開口焦慮。</li>
+              <li><strong>HiTeach 智慧教室：</strong>即時派發任務、投影展示作品並進行同儕互評。</li>
+            </ul>
+          </div>
+          <div class="info-card blue">
+            <span class="card-kicker">🧩 講義《Halloween Excitement Takes over Twitter》（814 班）</span>
+            <p>將 VOA/CoolEnglish 文本拆解為 <strong>5 組閱讀拼圖</strong>（萬聖節熱潮、討糖南瓜燈、鬼怪超英、影視人物、NASA 南瓜星），採「組內 WSQ ➔ 跨組接力發表 ➔ 教師導學」。</p>
+          </div>
+        </div>
+        <div class="photos-col grid-1-top-2-bot">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev08_1.jpg" alt=""><span class="photo-badge">115/12/08 公開觀課</span><div class="photo-caption">章世宣老師 AI 導入示範公開觀課實況</div></div>
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/lesson_chang.jpg" alt=""><span class="photo-badge">教案封面</span><div class="photo-caption">Festival Exhibition 教案</div></div>
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/ws_g5.jpg" alt=""><span class="photo-badge">Group 5 講義</span><div class="photo-caption">WSQ × 四學分組學習單</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🗣️ 教學突破：AI 工具先幫學生把關文法與發音，課堂時間才能留給高互動的展覽導覽！</span>
+        <span class="speaker-tag">國中英語示範</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 高中英語 吳昕妍 × 高中歷史 陳曄 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">06 / 10</span>
+          <h1 class="slide-main-title">🛡️ AI 素養與批判思辨：<span class="hl">吳昕妍《小王子》× 陳曄《口述歷史》</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--pink-bg);">拒絕複製貼上・主導 AI</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card pink">
+            <span class="card-kicker">📖 高一校訂必修｜吳昕妍《Reading beyond Words: The Little Prince》</span>
+            <ul>
+              <li><strong>痛點對策：</strong>破除學生對生成式 AI「直接複製貼上」的惰性，將角色轉為「AI 主導與評估者」。</li>
+              <li><strong>核心鷹架：</strong>先小組擬定角色與故事初稿，引入 AI 優化後須填寫<strong>「AI 採納決策檢核表」</strong>並寫下採納或拒絕的理由（12 節）。</li>
+            </ul>
+          </div>
+          <div class="info-card purple">
+            <span class="card-kicker">🏛️ 高二歷史探究與實作｜陳曄《我的家人與他／她的求學路》</span>
+            <ul>
+              <li><strong>雙 AI 交叉審查：</strong>以 <strong>ChatGPT 與 Gemini</strong> 依據家人求學年代擬定訪網，學生比對史實正確性與誘導式提問後自主修正。</li>
+              <li><strong>生命史沙龍：</strong>實際訪談錄音整理，於沙龍中用 iPad 交流跨世代生命故事（3 節）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photos-col grid-doc-plus-photo">
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/lesson_wu.jpg" alt=""><span class="photo-badge">吳昕妍 6頁</span><div class="photo-caption">《The Little Prince》決策檢核表教案</div></div>
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/lesson_cheny.jpg" alt=""><span class="photo-badge">陳曄 12頁</span><div class="photo-caption">7 步驟歷史口述訪談流程圖</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🧠 素養核心：AI 可以給出 10 個點子，但「採用哪一個、為什麼」永遠由人類的判斷力決定！</span>
+        <span class="speaker-tag">批判思辨雙典範</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 智慧學習典範 陳維倫×盧群益 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">07 / 10</span>
+          <h1 class="slide-main-title">🎬 智慧學習典範：<span class="hl">AI 虛擬主播跨時空科學家訪談</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--purple-bg);">陳維倫 × 盧群益</span>
+      </div>
+      <div class="slide-body">
+        <div class="text-col">
+          <div class="info-card purple">
+            <span class="card-kicker">🔬 高二自然／資訊跨領域專題（共 4 節 200 分鐘）</span>
+            <h3>串接四大數位工具鏈，讓歷史科學家「親口開口」現身說法！</h3>
+            <ul>
+              <li><strong>階段一・探究與腳本：</strong>學生以 OpenID 登入<strong>因材網 AI 學伴</strong>，用角色扮演 Prompt 訪談科學家並做事實查核。</li>
+              <li><strong>階段二・語音生成：</strong>運用 <strong>Clipchamp</strong> 文字轉語音製作主播口播音檔。</li>
+              <li><strong>階段三・肖像與嘴型同步：</strong><strong>Canva 魔法媒體</strong>生成科學家肖像 ＋ <strong>HeyGen / D-ID</strong> 嘴型同步影片。</li>
+              <li><strong>階段四・展示與互評：</strong>於 FigJam / Padlet 發表並進行同儕回饋。</li>
+            </ul>
+          </div>
+          <div class="info-card dark-card">
+            <h3>115/12/08 典範學校公開觀課：143 張照片＋8 支影片實況紀錄</h3>
+            <p>隨附結構化「科學家訪談 WSQ 學習單」與三步驟 Prompt 模板，跨班、跨校皆可直接複製導入！</p>
+          </div>
+        </div>
+        <div class="photos-col grid-1-top-2-bot">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev17_1.jpg" alt=""><span class="photo-badge">115/12/08 公開觀課</span><div class="photo-caption">高二探究與實作《AI 虛擬主播》課堂實況</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev17_4.jpg" alt=""><span class="photo-badge">小組實作</span><div class="photo-caption">學生分組撰寫訪談 Prompt 與事實查核</div></div>
+          <div class="photo-card contain" onclick="openZoom(this)"><img src="web_assets/docs/lesson_chenwl.jpg" alt=""><span class="photo-badge">教案 9頁</span><div class="photo-caption">跨平台工作流教案</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🎙️ 跨科實作：把科學史、提示詞工程與多媒體生成融為一體，學生做出作品超有成就感！</span>
+        <span class="speaker-tag">智慧學習典範學校</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: AIBook 計畫 葉孟秀 & 葉正宏 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">08 / 10</span>
+          <h1 class="slide-main-title">📘 AIBook 示範：<span class="hl">故事地圖 VR 密室逃脫 × 高中數學探索</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--blue-bg);">AIBook 計畫（7場活動）</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card blue">
+            <span class="card-kicker">🗺️ 高一地理多元選修｜葉孟秀 × 呂效嫻（30 節）</span>
+            <h3>《生活中的故事地圖：虛擬實境解謎》</h3>
+            <ul>
+              <li>結合 <strong>Insta360 環景相機</strong>拍攝校園實景、<strong>Makar VR</strong> 設計解謎程式邏輯。</li>
+              <li>搭配 <strong>ChatGPT</strong> 編寫故事架構、<strong>A1.art</strong> 生成虛擬角色與 <strong>Canva</strong> 關卡看板，115/10/30 舉辦大型校園密室逃脫！</li>
+            </ul>
+          </div>
+          <div class="info-card green">
+            <span class="card-kicker">📐 高中數學公開觀課｜葉正宏（204 班）＆ 對數函數圖形</span>
+            <ul>
+              <li>115/11/25 示範教學引導學生從手繪進階至 <strong>Desmos 動態繪圖軟體</strong>，探索指對數函數變化。</li>
+              <li>另包含 115/12/23 <strong>耀元 AI 教學</strong>（人口金字塔等互動視覺化實戰）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photos-col grid-2x2">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev12_1.jpg" alt=""><span class="photo-badge">10/30 密室逃脫</span><div class="photo-caption">學生團隊合作破解實境解謎關卡</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev10_2.jpg" alt=""><span class="photo-badge">10/28 孟秀觀課</span><div class="photo-caption">AR2VR 與故事地圖課堂討論</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev13_1.jpg" alt=""><span class="photo-badge">11/25 正宏觀課</span><div class="photo-caption">高中數學數位繪圖示範教學</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev15_1.jpg" alt=""><span class="photo-badge">12/23 耀元AI</span><div class="photo-caption">AI 數據視覺化課堂實作</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🏫 空間翻轉：從「坐在教室聽講」變成「走進自己設計的校園 360° VR 解謎世界」！</span>
+        <span class="speaker-tag">AIBook 跨科實踐</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 雲世代教師社群 × 行政AI × 元宇宙沉浸式 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">09 / 10</span>
+          <h1 class="slide-main-title">☁️ 教師增能與生態系：<span class="hl">雲世代社群 × 行政 AI × 元宇宙 VR</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--green-bg);">共備社群全面啟動</span>
+      </div>
+      <div class="slide-body">
+        <div class="text-col">
+          <div class="info-card orange">
+            <span class="card-kicker">👩‍🏫 教師社群雲世代（7 場跨科研習）</span>
+            <ul>
+              <li>辦理期初共備及<strong>自然、數學、英語</strong>三科 AI 與 <strong>Antigravity Agent</strong> 實作工作坊。</li>
+              <li>產出數學段考改題 Gem、Markdown 轉 Word 神器、Padlet AI 訓練營等開源備課工具。</li>
+            </ul>
+          </div>
+          <div class="info-card purple">
+            <span class="card-kicker">🏛️ 行政 AI 賦能 × 🥽 元宇宙沉浸式（5 場活動）</span>
+            <ul>
+              <li><strong>行政 AI：</strong>11/13 人事主任會議交流 AI 輔助開發「雙表解耦無記名投票系統」＋ B3 數位指引培力。</li>
+              <li><strong>元宇宙 VR：</strong>實習教師 VR 體驗、沉浸式實作與 11/26 跨校授課研習。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photos-col grid-2x2">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev02_1.jpg" alt=""><span class="photo-badge">自然科 AI 研習</span><div class="photo-caption">自然科教師共備生成式 AI 應用</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev06_1.jpg" alt=""><span class="photo-badge">英語科 AI 研習</span><div class="photo-caption">英語科 AI 寫作與文本分級實作</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev18_1.jpg" alt=""><span class="photo-badge">行政 AI 研習</span><div class="photo-caption">人事主任會議 AI 系統開發分享</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev22_1.jpg" alt=""><span class="photo-badge">沉浸式跨校研習</span><div class="photo-caption">元宇宙 VR 沉浸式跨校授課交流</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🤝 組織共好：不只是單一老師單打獨鬥，而是行政＋學科社群＋跨校聯盟一起升級！</span>
+        <span class="speaker-tag">永續數位文化</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 總結與線上成果專區 -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-title-group">
+          <span class="slide-num-badge">10 / 10</span>
+          <h1 class="slide-main-title">🌟 結語與展望：<span class="hl">開源共享・讓 AI 教學成果持續發酵</span></h1>
+        </div>
+        <span class="slide-pillar-tag" style="background:var(--gold);">THANK YOU!</span>
+      </div>
+      <div class="slide-body even">
+        <div class="text-col">
+          <div class="info-card dark-card">
+            <span class="card-kicker" style="background:var(--pink);color:#fff;">🚀 115 錦和 AI 教學三大里程碑</span>
+            <ul>
+              <li><strong>教案典範化：</strong>6 份跨科教案完整公開（含教育部績優獲獎作品），涵蓋國英數史地自然。</li>
+              <li><strong>評量科學化：</strong>WSQ 學習單＋因材網前後測匿名數據追蹤，量化驗證學習成長。</li>
+              <li><strong>數位永續化：</strong>打造《錦和 AI 教學成果專區》互動網頁與 10 頁簡報 PDF，支援 GitHub 線上永久展示！</li>
+            </ul>
+          </div>
+          <div class="info-card pink">
+            <span class="card-kicker">🔗 線上成果互動專區</span>
+            <h3>歡迎掃描或點擊瀏覽完整教案、學習單與 99 張精選活動實況</h3>
+            <p>網址：<strong>https://sluskey.github.io/ai/</strong><br>內含：AI 工具扭蛋機、四學工作流、前後測圖表與 Kahoot! 小挑戰！</p>
+          </div>
+        </div>
+        <div class="photos-col grid-1-top-2-bot">
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev17_2.jpg" alt=""><span class="photo-badge">TEAM 錦和</span><div class="photo-caption">數位領航・科技在手・未來在我｜新北市立錦和高中</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev24_1.jpg" alt=""><span class="photo-badge">國七彈性課程</span><div class="photo-caption">國七新生即紮根數位自主學習</div></div>
+          <div class="photo-card" onclick="openZoom(this)"><img src="web_assets/photos/ev19_1.jpg" alt=""><span class="photo-badge">B3 行政培力</span><div class="photo-caption">行政團隊攜手教師打造智慧校園</div></div>
+        </div>
+      </div>
+      <div class="speaker-bar">
+        <span class="speaker-quote">🙏 感謝聆聽！敬請各位評審與夥伴指教交流 — 新北市立錦和高級中學 115 學年度 AI 教學團隊</span>
+        <a class="speaker-tag" href="index.html">🏠 返回互動成果網頁</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM PRESENTER BAR -->
+  <footer class="presenter-bottom">
+    <button class="nav-btn" onclick="prevSlide()">⬅️ 上一頁</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:10%;"></div></div>
+    <div style="display:flex; align-items:center; gap:0.8rem;">
+      <span style="font-size:0.82rem; color:#CBD5E1; font-weight:800;" id="slideCounter">第 1 / 10 頁（方向鍵 ← → 切換）</span>
+      <button class="nav-btn" onclick="nextSlide()">下一頁 ➡️</button>
+    </div>
+  </footer>
+
+  <!-- ZOOM LIGHTBOX -->
+  <div class="lb-backdrop" id="lb" onclick="this.classList.remove('open')">
+    <div class="lb-inner" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" />
+      <p id="lbCap" style="margin-top:0.65rem; font-weight:900; color:#FEF08A;"></p>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsBox = document.getElementById('slideDots');
+    let cur = 0;
+
+    dotsBox.innerHTML = slides.map((_, i) =>
+      `<button class="s-dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})">${i + 1}</button>`
+    ).join('');
+
+    function goSlide(idx) {
+      cur = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      document.querySelectorAll('.s-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+      document.getElementById('progressFill').style.width = ((cur + 1) / slides.length * 100) + '%';
+      document.getElementById('slideCounter').textContent = `第 ${cur + 1} / ${slides.length} 頁（方向鍵 ← → 切換）`;
+    }
+    function nextSlide() { goSlide(cur + 1); }
+    function prevSlide() { goSlide(cur - 1); }
+
+    function setFontScale(sc) {
+      document.documentElement.style.setProperty('--font-scale', sc);
+      document.querySelectorAll('.f-scale-btn').forEach(b => b.classList.remove('active'));
+      if (sc < 1) document.querySelectorAll('.f-scale-btn')[0].classList.add('active');
+      else if (sc === 1) document.querySelectorAll('.f-scale-btn')[1].classList.add('active');
+      else document.querySelectorAll('.f-scale-btn')[2].classList.add('active');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+
+    function openZoom(card) {
+      const img = card.querySelector('img');
+      const cap = card.querySelector('.photo-caption');
+      document.getElementById('lbImg').src = img.src;
+      document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+      document.getElementById('lb').classList.add('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+      else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key >= '1' && e.key <= '9') goSlide(parseInt(e.key, 10) - 1);
+      else if (e.key === '0') goSlide(9);
+    });
+  </script>
+</body>
+</html>
