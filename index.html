@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>錦和 AI 教學，共學・創思・賦能！｜新北市立錦和高中 115學年度教案講義成果專區</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #FF5E7E;
+      --pink-light: #FFF0F3;
+      --blue: #00A8E8;
+      --blue-light: #EBF9FF;
+      --green: #06D6A0;
+      --green-light: #EAFFF9;
+      --gold: #FFB703;
+      --gold-light: #FFFBEB;
+      --purple: #7209B7;
+      --purple-light: #F5F3FF;
+      --orange: #FB8500;
+      --dark: #1E293B;
+      --slate: #475569;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-sm: 0 4px 15px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 18px; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(255, 94, 126, 0.09) 0%, transparent 25%),
+        radial-gradient(circle at 92% 28%, rgba(0, 168, 232, 0.09) 0%, transparent 28%),
+        radial-gradient(circle at 18% 76%, rgba(6, 214, 160, 0.09) 0%, transparent 26%),
+        radial-gradient(#CBD5E1 0.9px, transparent 0.9px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= TOP NAVBAR & GAMIFIED HUD ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 3px solid var(--dark);
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 2.5px solid var(--dark);
+      box-shadow: 2px 2px 0 var(--dark);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--slate);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.34rem 0.62rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hud-score {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #FFF9DB;
+      border: 2.5px solid var(--dark);
+      box-shadow: 3px 3px 0 var(--dark);
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      color: var(--dark);
+    }
+
+    .hud-score:hover { transform: scale(1.05); }
+    .hud-score .coin {
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #F59E0B;
+      border-radius: 50%;
+      border: 1.5px solid var(--dark);
+      animation: bounce 1.8s infinite;
+    }
+    .hud-rank {
+      background: var(--dark);
+      color: #FEF08A;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ================= TOP PORTAL HUB BAR ================= */
+    .top-portal-hub {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border-bottom: 4px solid var(--dark);
+      padding: 1.25rem 1.5rem 1.5rem;
+      color: #fff;
+    }
+
+    .top-portal-inner { max-width: 1440px; margin: 0 auto; }
+
+    .portal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .portal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-badge {
+      background: var(--pink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.94rem;
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      border: 2px solid #fff;
+    }
+
+    .portal-title-group h2 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: #FEF08A;
+    }
+
+    .btn-cloud-master {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 0.56rem 1.25rem;
+      border-radius: 999px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 0 #B45309;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-cloud-master:hover {
+      transform: translateY(-2px);
+      background: #FDE047;
+    }
+
+    .seven-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.72rem;
+    }
+
+    .folder-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.95rem 0.45rem;
+      border-radius: 18px;
+      border: 2.5px solid var(--dark);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 1.04rem;
+      line-height: 1.32;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .folder-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 6px 6px 0 var(--gold);
+    }
+
+    .folder-btn .f-icon { font-size: 2.15rem; margin-bottom: 0.25rem; }
+    .folder-btn .f-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      background: var(--dark);
+      color: #fff;
+      padding: 0.1rem 0.55rem;
+      border-radius: 99px;
+      margin-bottom: 0.3rem;
+    }
+
+    .fb-1 { background: #FFE4E6; }
+    .fb-2 { background: #FEF3C7; }
+    .fb-3 { background: #E0F2FE; }
+    .fb-4 { background: #EDE9FE; }
+    .fb-5 { background: #FCE7F3; }
+    .fb-6 { background: #CCFBF1; }
+    .fb-7 { background: #DCFCE7; }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 2.4rem 1.5rem 2.2rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #fff;
+      border: 2.5px solid var(--dark);
+      box-shadow: 4px 4px 0 var(--dark);
+      padding: 0.38rem 1rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      margin-bottom: 1.1rem;
+      color: var(--purple);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.95rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .highlight-ai {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(90deg, var(--pink), var(--blue), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--slate);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-sub strong {
+      color: var(--dark);
+      background: #FEF08A;
+      padding: 0 0.32rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .pillar-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .pillar-pill {
+      border: 3px solid var(--dark);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      color: var(--dark);
+      display: block;
+    }
+
+    .pillar-pill:hover {
+      transform: translateY(-6px);
+      box-shadow: 5px 5px 0 var(--dark);
+    }
+
+    .pillar-pill.p-a { background: var(--pink-light); }
+    .pillar-pill.p-i { background: var(--blue-light); }
+    .pillar-pill.p-e { background: var(--green-light); }
+
+    .pillar-pill .letter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-pill.p-a .letter { color: var(--pink); }
+    .pillar-pill.p-i .letter { color: var(--blue); }
+    .pillar-pill.p-e .letter { color: #059669; }
+    .pillar-pill h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 0.15rem; }
+    .pillar-pill p { font-size: 0.82rem; color: var(--slate); font-weight: 700; }
+
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    .btn-pop {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 999px;
+      border: 3px solid var(--dark);
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--dark);
+      transition: all 0.18s ease;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    .btn-pop:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--dark); }
+    .btn-pop:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dark); }
+    .btn-primary { background: var(--gold); color: var(--dark); }
+    .btn-secondary { background: #fff; color: var(--dark); }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: var(--dark); }
+    .btn-sm { padding: 0.42rem 0.95rem; font-size: 0.82rem; border-width: 2.5px; box-shadow: 3px 3px 0 var(--dark); }
+
+    /* Hero Collage */
+    .hero-visual { position: relative; }
+    .collage-frame {
+      background: #fff;
+      border: 4px solid var(--dark);
+      border-radius: var(--radius-lg);
+      box-shadow: 10px 10px 0 var(--dark);
+      padding: 0.9rem;
+      position: relative;
+      transform: rotate(1.2deg);
+      transition: transform 0.25s;
+    }
+    .collage-frame:hover { transform: rotate(0deg); }
+
+    .collage-sticker {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      background: var(--gold);
+      border: 3px solid var(--dark);
+      box-shadow: 4px 4px 0 var(--dark);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      font-weight: 900;
+      font-size: 0.85rem;
+      transform: rotate(-5deg);
+      z-index: 3;
+    }
+
+    .collage-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid var(--dark);
+    }
+
+    .collage-main-img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .collage-cap {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fff;
+      padding: 0.36rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
+    }
+
+    .collage-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+
+    .collage-thumb {
+      height: 78px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      border: 2.5px solid var(--dark);
+      cursor: pointer;
+      transition: transform 0.18s;
+      opacity: 0.78;
+    }
+    .collage-thumb.active, .collage-thumb:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    /* ================= STATS STRIP ================= */
+    .stats-strip {
+      max-width: 1440px;
+      margin: 0 auto 3.2rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 3.5px solid var(--dark);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--dark);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 2.5px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+    .si-1 { background: #FFE4E6; }
+    .si-2 { background: #E0F2FE; }
+    .si-3 { background: #DCFCE7; }
+    .si-4 { background: #FEF3C7; }
+
+    .stat-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    /* ================= SECTION COMMON ================= */
+    .section {
+      max-width: 1440px;
+      margin: 0 auto 4.2rem;
+      padding: 0 1.5rem;
+      scroll-margin-top: 112px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-badge {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      border: 2px solid var(--dark);
+      box-shadow: 2px 2px 0 var(--dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .sec-head p {
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-top: 0.2rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.46rem 1rem;
+      border-radius: 999px;
+      border: 2.5px solid var(--dark);
+      background: #fff;
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--dark);
+      transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--dark);
+      color: #FEF08A;
+      transform: translateY(-2px);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #fff;
+      border: 2.5px solid var(--dark);
+      border-radius: 999px;
+      padding: 0.35rem 0.95rem;
+      box-shadow: 3px 3px 0 var(--dark);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      width: 210px;
+      background: transparent;
+      color: var(--dark);
+    }
+
+    .select-pop {
+      border: 2.5px solid var(--dark);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--dark);
+      box-shadow: 3px 3px 0 var(--dark);
+      cursor: pointer;
+      max-width: 280px;
+    }
+
+    /* ================= SECTION 1: LESSON PLANS ================= */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .lesson-card {
+      background: #fff;
+      border: 3.5px solid var(--dark);
+      border-radius: 22px;
+      box-shadow: 7px 7px 0 var(--dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .lesson-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 10px 10px 0 var(--dark);
+    }
+
+    .lesson-card.pending {
+      background: #FFFBEB;
+      border-style: dashed;
+    }
+
+    .lesson-cover-wrap {
+      position: relative;
+      height: 225px;
+      background: #E2E8F0;
+      border-bottom: 3px solid var(--dark);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lesson-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s;
+    }
+    .lesson-card:hover .lesson-cover-wrap img { transform: scale(1.04); }
+
+    .badge-prog {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      border: 2px solid var(--dark);
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+    .badge-award {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      border: 2px solid var(--dark);
+      box-shadow: 2px 2px 0 var(--dark);
+    }
+    .badge-pages {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(15,23,42,0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .lesson-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lesson-meta {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .lesson-body h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+
+    .lesson-teacher {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .lesson-desc {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin-bottom: 0.8rem;
+      flex: 1;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .chip {
+      background: #F1F5F9;
+      border: 1.8px solid var(--dark);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .chip-warn { background: #FEF3C7; color: #92400E; }
+    .chip-pink { background: #FFE4E6; }
+    .chip-blue { background: #E0F2FE; }
+    .chip-green { background: #DCFCE7; }
+    .chip-purple { background: #EDE9FE; }
+
+    .lesson-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    /* Extra Teaching Docs Strip */
+    .extras-bar {
+      margin-top: 1.8rem;
+      background: #1E293B;
+      color: #fff;
+      border: 3.5px solid var(--dark);
+      border-radius: 22px;
+      box-shadow: 7px 7px 0 var(--gold);
+      padding: 1.35rem 1.5rem;
+    }
+    .extras-bar h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FEF08A;
+      margin-bottom: 0.9rem;
+    }
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .extra-card {
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .extra-card h4 { font-size: 0.98rem; font-weight: 900; color: #fff; }
+    .extra-card p { font-size: 0.84rem; color: #CBD5E1; }
+    .extra-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .extra-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--dark);
+      background: #FEF08A;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--dark);
+      transition: transform 0.15s;
+    }
+    .extra-link:hover { transform: translateY(-2px); background: #fff; }
+
+    /* ================= SECTION 2: WORKSHEETS & SCORE DASHBOARD ================= */
+    .ws-shell {
+      background: #fff;
+      border: 4px solid var(--dark);
+      border-radius: 28px;
+      box-shadow: 9px 9px 0 var(--dark);
+      overflow: hidden;
+    }
+    .ws-top-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #0F172A;
+      border-bottom: 3.5px solid var(--dark);
+      padding: 0.85rem 1.2rem 0;
+      gap: 0.6rem;
+    }
+    .ws-tab {
+      padding: 0.7rem 1.35rem;
+      border-radius: 16px 16px 0 0;
+      border: 3px solid var(--dark);
+      border-bottom: none;
+      background: #334155;
+      color: #E2E8F0;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .ws-tab.active {
+      background: #fff;
+      color: var(--dark);
+      transform: translateY(3px);
+      padding-bottom: calc(0.7rem + 3px);
+    }
+    .ws-panel { display: none; padding: 1.75rem; }
+    .ws-panel.active { display: block; }
+
+    /* Group 1-5 Interactive Tabs */
+    .group-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .g-tab {
+      padding: 0.85rem 0.65rem;
+      border-radius: 16px;
+      border: 2.5px solid var(--dark);
+      background: #F8FAFC;
+      font-weight: 900;
+      font-size: 1.08rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--dark);
+      text-align: center;
+      transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .g-tab span { display: block; font-size: 0.9rem; color: var(--slate); font-weight: 800; margin-top: 0.2rem; }
+    .g-tab:hover {
+      background: #FEF3C7;
+      transform: translateY(-3px);
+    }
+    .g-tab.active {
+      background: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0 var(--dark);
+    }
+    .g-tab.active span { color: var(--dark); }
+
+    .group-detail {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.85rem;
+      align-items: start;
+    }
+    .group-preview {
+      background: #F1F5F9;
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      padding: 0.75rem;
+      box-shadow: 5px 5px 0 var(--dark);
+      cursor: pointer;
+    }
+    .group-preview img {
+      width: 100%;
+      max-height: 680px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      border: 2px solid var(--dark);
+      display: block;
+    }
+    .group-info h3 { font-size: 1.35rem; font-weight: 900; margin-bottom: 0.4rem; }
+    .excerpt-box {
+      background: var(--blue-light);
+      border: 2.5px solid var(--dark);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .filename-note {
+      font-size: 0.78rem;
+      color: var(--slate);
+      background: #F1F5F9;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      border: 1.5px dashed #94A3B8;
+      margin: 0.8rem 0;
+      word-break: break-all;
+    }
+
+    /* Dashboard */
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+    .pii-pill {
+      background: #DCFCE7;
+      color: #065F46;
+      border: 2px solid #065F46;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+    .chart-card {
+      background: #0F172A;
+      color: #fff;
+      border: 3.5px solid var(--dark);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--blue);
+      padding: 1.35rem;
+    }
+    .chart-card h4 { font-size: 1.05rem; font-weight: 900; color: #FEF08A; margin-bottom: 0.8rem; }
+    .score-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .score-kpi-box {
+      background: var(--gold-light);
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 5px 5px 0 var(--dark);
+    }
+    .score-kpi-box h4 { font-size: 0.95rem; font-weight: 900; margin-bottom: 0.65rem; }
+    .bar-row { margin-bottom: 0.75rem; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 0.22rem; }
+    .bar-track {
+      height: 16px;
+      background: #E2E8F0;
+      border: 2px solid var(--dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ================= SECTION 3: GACHA & 4-LEARNING ================= */
+    .interactive-duo {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+    .gacha-box {
+      background: linear-gradient(145deg, #FFF0F3 0%, #FFE4E6 100%);
+      border: 4px solid var(--dark);
+      border-radius: 26px;
+      box-shadow: 8px 8px 0 var(--dark);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.35rem;
+    }
+    .gacha-stage {
+      display: flex;
+      align-items: center;
+      gap: 1.45rem;
+    }
+    .gacha-machine { width: 205px; flex-shrink: 0; text-align: center; }
+    .gacha-dome {
+      width: 190px;
+      height: 170px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(224,242,254,0.72));
+      border: 4px solid var(--dark);
+      border-radius: 50% 50% 18% 18%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset -6px -6px 14px rgba(0,0,0,0.08);
+    }
+    .ball {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid var(--dark);
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .gacha-machine.shaking .ball { animation: rumble 0.35s infinite; }
+    @keyframes rumble {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-7px, -10px) rotate(-18deg); }
+      50% { transform: translate(9px, -6px) rotate(18deg); }
+      75% { transform: translate(-5px, 8px) rotate(-12deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .gacha-base {
+      width: 200px;
+      height: 118px;
+      margin: -6px auto 0;
+      background: var(--pink);
+      border: 4px solid var(--dark);
+      border-radius: 14px 14px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .gacha-knob {
+      width: 60px;
+      height: 60px;
+      background: var(--gold);
+      border: 3.5px solid var(--dark);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0 var(--dark);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gacha-knob::after {
+      content: '';
+      width: 36px;
+      height: 10px;
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 99px;
+    }
+    .gacha-knob.turning { transform: rotate(360deg); }
+    .gacha-result {
+      flex: 1;
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 20px;
+      padding: 1.45rem;
+      min-height: 280px;
+      box-shadow: 6px 6px 0 var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* 4-Learning Panel */
+    .four-box {
+      background: linear-gradient(145deg, #EBF9FF 0%, #E0F2FE 100%);
+      border: 4px solid var(--dark);
+      border-radius: 26px;
+      box-shadow: 8px 8px 0 var(--dark);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .four-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+    .four-tab {
+      background: #fff;
+      border: 2.5px solid var(--dark);
+      border-radius: 14px;
+      padding: 0.6rem 0.35rem;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.82rem;
+      transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .four-tab span { display: block; font-size: 1.4rem; margin-bottom: 0.15rem; }
+    .four-tab.active, .four-tab:hover {
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 3px 3px 0 var(--dark);
+    }
+    .four-output {
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      padding: 1.2rem;
+      box-shadow: 5px 5px 0 var(--dark);
+      min-height: 175px;
+    }
+
+    /* ================= SECTION 4: PHOTO GALLERY & ALBUMS ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1.25rem;
+    }
+    .photo-card {
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--dark);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--dark); }
+    .photo-thumb-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      border-bottom: 2.5px solid var(--dark);
+      background: #E2E8F0;
+    }
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+    .photo-card:hover .photo-thumb-wrap img { transform: scale(1.07); }
+    .cat-pill {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 0.18rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      border: 2px solid var(--dark);
+      background: #fff;
+    }
+    .date-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 9px;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.8);
+      color: #FEF08A;
+    }
+    .photo-body {
+      padding: 0.95rem 1.05rem 1.05rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .photo-body h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 0.3rem; line-height: 1.32; }
+    .photo-body p { font-size: 0.85rem; color: var(--slate); }
+
+    .albums-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      gap: 1.3rem;
+    }
+    .album-card {
+      background: #fff;
+      border: 3px solid var(--dark);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .album-card:hover { transform: translateY(-5px); }
+    .album-stats {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    /* ================= SECTION 5: KAHOOT QUIZ ================= */
+    .quiz-container {
+      background: #46178F;
+      color: #fff;
+      border: 4px solid var(--dark);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--dark);
+      padding: 2.1rem;
+      text-align: center;
+    }
+    .quiz-q-box {
+      background: #fff;
+      color: var(--dark);
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      padding: 1.35rem 1.5rem;
+      max-width: 860px;
+      margin: 1.15rem auto;
+      font-size: 1.12rem;
+      font-weight: 900;
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.3);
+      line-height: 1.5;
+    }
+    .kahoot-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .k-btn {
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      border: 3px solid var(--dark);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'Noto Sans TC', sans-serif;
+      line-height: 1.35;
+    }
+    .k-btn:hover { transform: translateY(-3px) scale(1.01); }
+    .k-red { background: #E21B3C; }
+    .k-blue { background: #1368CE; }
+    .k-yellow { background: #D89E00; }
+    .k-green { background: #26890C; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-top: 4px solid var(--dark);
+      padding: 2.2rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .footer-inner h3 { color: #FEF08A; font-weight: 900; margin-bottom: 0.25rem; }
+    .footer-inner p { font-size: 0.85rem; color: #94A3B8; }
+
+    /* ================= MODALS & LIGHTBOX & TOAST ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border: 4px solid var(--dark);
+      border-radius: 24px;
+      box-shadow: 10px 10px 0 var(--gold);
+      max-width: 840px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.7rem;
+      position: relative;
+      color: var(--dark);
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--pink);
+      color: #fff;
+      border: 2.5px solid var(--dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--dark);
+      z-index: 5;
+    }
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 1.4rem;
+      margin-top: 0.6rem;
+    }
+    .modal-detail-grid img {
+      width: 100%;
+      border-radius: 14px;
+      border: 3px solid var(--dark);
+      box-shadow: 4px 4px 0 var(--dark);
+    }
+
+    /* Lightbox */
+    .lb-card {
+      max-width: 980px;
+      width: 100%;
+      background: #0F172A;
+      color: #fff;
+      border: 4px solid #fff;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      padding: 1.2rem;
+      position: relative;
+    }
+    .lb-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 260px;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--gold);
+      color: var(--dark);
+      border: 3px solid var(--dark);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lb-caption {
+      margin-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .lb-caption h3 { font-size: 1.08rem; color: #FEF08A; }
+    .lb-caption p { font-size: 0.85rem; color: #CBD5E1; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: #FEF08A;
+      border: 3px solid var(--gold);
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3000;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1120px) {
+      .seven-buttons-grid { grid-template-columns: repeat(4, 1fr); }
+      .hero, .interactive-duo, .dash-grid, .group-detail { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .seven-buttons-grid { grid-template-columns: repeat(2, 1fr); }
+      .seven-buttons-grid .folder-btn:last-child { grid-column: span 2; }
+      .pillar-pills, .group-tabs, .four-tabs, .kahoot-options, .modal-detail-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .gacha-stage { flex-direction: column; }
+      .search-box input { width: 150px; }
+      .hud-rank { display: none; }
+      .section { scroll-margin-top: 165px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-badge">AI EDU</div>
+      <div class="brand-title">
+        錦和 AI 教學成果專區
+        <span>新北市立錦和高中・115 學年度</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#lessons">📚 教案成果</a>
+      <a href="#worksheets">📝 講義與數據</a>
+      <a href="#interactive">🎰 AI 扭蛋</a>
+      <a href="#gallery">📸 活動照片館</a>
+      <a href="#quiz">🎮 AI 小挑戰</a>
+    </nav>
+    <button class="hud-score" onclick="openRankModal()" title="點擊查看探索徽章">
+      <span class="coin">🪙</span>
+      <span id="hudPoints">0</span> 點
+      <span class="hud-rank" id="hudRank">AI 探索新手</span>
+    </button>
+  </header>
+
+  <!-- ================= TOP PORTAL HUB (7 CATEGORIES) ================= -->
+  <section class="top-portal-hub">
+    <div class="top-portal-inner">
+      <div class="portal-header-row">
+        <div class="portal-title-group">
+          <span class="portal-badge">⚡ 快速入口</span>
+          <h2>七大數位與 AI 教學計畫・活動實況專區</h2>
+        </div>
+        <button class="btn-cloud-master" onclick="jumpToSection('lessons')">📚 瀏覽教師教案總覽</button>
+      </div>
+      <div class="seven-buttons-grid">
+        <button class="folder-btn fb-1" onclick="jumpGalleryCat('C1')"><span class="f-num">01</span><span class="f-icon">☁️</span>教師社群<br>雲世代</button>
+        <button class="folder-btn fb-2" onclick="jumpGalleryCat('C2')"><span class="f-num">02</span><span class="f-icon">🤖</span>AI 導入<br>示範教學</button>
+        <button class="folder-btn fb-3" onclick="jumpGalleryCat('C3')"><span class="f-num">03</span><span class="f-icon">📘</span>AIBook<br>示範計畫</button>
+        <button class="folder-btn fb-4" onclick="jumpGalleryCat('C4')"><span class="f-num">04</span><span class="f-icon">🏆</span>智慧學習<br>典範學校</button>
+        <button class="folder-btn fb-5" onclick="jumpGalleryCat('C5')"><span class="f-num">05</span><span class="f-icon">🏛️</span>行政團隊<br>AI 研習</button>
+        <button class="folder-btn fb-6" onclick="jumpGalleryCat('C6')"><span class="f-num">06</span><span class="f-icon">🥽</span>元宇宙<br>沉浸式教學</button>
+        <button class="folder-btn fb-7" onclick="jumpGalleryCat('C7')"><span class="f-num">07</span><span class="f-icon">🚀</span>數位教學<br>活動實況</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">✨ 115 學年度・教育部推動教育 AI ＆ 數位學習成果展</div>
+      <h1>錦和 AI 教學，<br><span class="highlight-ai">共學・創思・賦能！</span></h1>
+      <p class="hero-sub">
+        從課室實踐到跨科社群，完整彙整新北市立錦和高中 <strong>6 份教師精選教案</strong>、
+        <strong>5 組分組閱讀講義</strong>、<strong>匿名化前後測數據</strong> 與 <strong>24 場不重複研習觀課實況</strong>，
+        點擊互動探索 AI 如何成為師生最強大的學習夥伴！
+      </p>
+
+      <div class="pillar-pills">
+        <a href="#lessons" class="pillar-pill p-a" onclick="addPoints(2)">
+          <div class="letter">A <span>📚</span></div>
+          <h3>教案設計</h3>
+          <p>跨國文/英/史/地/自/數</p>
+        </a>
+        <a href="#worksheets" class="pillar-pill p-i" onclick="addPoints(2)">
+          <div class="letter">I <span>📊</span></div>
+          <h3>講義數據</h3>
+          <p>WSQ 四學＋前後測成長</p>
+        </a>
+        <a href="#gallery" class="pillar-pill p-e" onclick="addPoints(2)">
+          <div class="letter">E <span>📸</span></div>
+          <h3>活動實況</h3>
+          <p>7 大計畫・精選快覽</p>
+        </a>
+      </div>
+
+      <div class="hero-cta-group">
+        <a href="#lessons" class="btn-pop btn-primary" onclick="addPoints(3)">🎯 探索教師教案</a>
+        <a href="#interactive" class="btn-pop btn-secondary" onclick="addPoints(3)">🎰 試玩 AI 工具扭蛋</a>
+        <a href="#quiz" class="btn-pop btn-pink" onclick="addPoints(2)">🎮 Kahoot 小挑戰</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="collage-frame">
+        <div class="collage-sticker">🏆 教育部績優教案</div>
+        <div class="collage-img-wrap">
+          <img id="heroMainImg" class="collage-main-img" src="web_assets/photos/ev17_2.jpg" alt="公開觀課精選" onclick="openHeroLightbox()" />
+          <div id="heroCaption" class="collage-cap">典範學校公開觀課｜陳維倫《AI 虛擬主播》</div>
+        </div>
+        <div class="collage-thumbs">
+          <img class="collage-thumb active" src="web_assets/photos/ev17_2.jpg" data-cap="典範學校公開觀課｜陳維倫《AI 虛擬主播》" data-ev="ev17" alt="陳維倫公開觀課" onclick="selectHeroSlide(this)" />
+          <img class="collage-thumb" src="web_assets/photos/ev08_2.jpg" data-cap="AI 導入示範公開觀課｜章世宣《Festival Exhibition》" data-ev="ev08" alt="章世宣公開觀課" onclick="selectHeroSlide(this)" />
+          <img class="collage-thumb" src="web_assets/photos/ev10_1.jpg" data-cap="AIBook 公開觀課｜葉孟秀《生活中的故事地圖》" data-ev="ev10" alt="AIBook 葉孟秀公開觀課" onclick="selectHeroSlide(this)" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KPI STATS STRIP ================= -->
+  <section class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-icon si-1">📚</div>
+      <div>
+        <div class="stat-num">6 + 1</div>
+        <div class="stat-label">教師教案（1 份待補件）</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-2">📝</div>
+      <div>
+        <div class="stat-num">5 組 + 4 份</div>
+        <div class="stat-label">分組講義＆前後測統計</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-3">🎯</div>
+      <div>
+        <div class="stat-num">24 場</div>
+        <div class="stat-label">去重後研習／觀課活動</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon si-4">📸</div>
+      <div>
+        <div class="stat-num">906+</div>
+        <div class="stat-label">不重複照片・21 支影片</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1: LESSON PLANS ================= -->
+  <section class="section" id="lessons">
+    <div class="sec-head">
+      <div>
+        <span class="sec-badge" style="background:#FFE4E6;">SECTION 01 ・ LESSON PLANS</span>
+        <h2>📚 115 學年度教師 AI 教案專區</h2>
+        <p>完整對齊《115學年度教師教案.xlsx》清冊，點擊封面或「教案摘要」可檢視設計理念與 AI 工具串接流程！</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" id="lessonFilters">
+        <button class="filter-btn active" data-filter="ALL" onclick="filterLessons('ALL', this)">全部 (7)</button>
+        <button class="filter-btn" data-filter="AWARD" onclick="filterLessons('AWARD', this)">🏆 績優獲獎 (1)</button>
+        <button class="filter-btn" data-filter="AI導入教學" onclick="filterLessons('AI導入教學', this)">AI 導入教學 (4)</button>
+        <button class="filter-btn" data-filter="智慧學習典範" onclick="filterLessons('智慧學習典範', this)">智慧學習典範 (1)</button>
+        <button class="filter-btn" data-filter="AIBook" onclick="filterLessons('AIBook', this)">AIBook (1)</button>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="lessonSearch" placeholder="搜尋教師、科目、AI 工具..." oninput="renderLessons()" />
+      </div>
+    </div>
+
+    <div class="lessons-grid" id="lessonsGrid"></div>
+
+    <!-- Extended Resources tucked in 03-照片 -->
+    <div class="extras-bar">
+      <h3>📎 延伸教學資源與公開觀課文件（收錄自各研習／觀課資料夾）</h3>
+      <div class="extras-grid">
+        <div class="extra-card">
+          <div>
+            <h4>📐 葉正宏老師《指對數函數的圖形》公開觀課</h4>
+            <p>115/11/25｜高二 204 班｜課前議課暨教師反思報告（5 頁掃描 PDF），引導學生運用 Desmos 軟體繪製與探究函數圖形。</p>
+          </div>
+          <div class="extra-links">
+            <a class="extra-link" href="03-照片/03-AIBOOK/1151125-正宏示範教學/261125 高中數學葉正宏公開觀課.pdf" target="_blank">📄 開啟 PDF</a>
+            <button class="extra-link" style="cursor:pointer;" onclick="openSingleImgLightbox('web_assets/docs/extra_yehch.jpg','葉正宏老師《指對數函數的圖形》公開觀課紀錄','115/11/25 高二 204 班｜利用 Desmos 繪圖軟體深化學生對指對數函數圖形的理解。')">🔍 預覽首頁</button>
+          </div>
+        </div>
+        <div class="extra-card">
+          <div>
+            <h4>🧮 1151001 數學科 AI 研習工具包</h4>
+            <p>摘錄自 <code>AI研習資料.docx</code>：整合 Gemini 段考改題 Gem、Markdown 轉 Word 神器與館長 Padlet AI 訓練營。</p>
+          </div>
+          <div class="extra-links">
+            <a class="extra-link" href="https://gemini.google.com/gem/6e7757acafbf?usp=sharing" target="_blank" rel="noopener">🤖 改題神之手 Gem</a>
+            <a class="extra-link" href="https://math2word.streamlit.app/" target="_blank" rel="noopener">📝 Word 轉換神器</a>
+            <a class="extra-link" href="https://padlet.com/jhsh/ai-zhm14ue90o4bca2e" target="_blank" rel="noopener">📌 AI 訓練營 Padlet</a>
+          </div>
+        </div>
+        <div class="extra-card">
+          <div>
+            <h4>📊 總清冊與參考段考試卷</h4>
+            <p>可開啟原始教案彙整總表 <code>115學年度教師教案.xlsx</code>，或檢視數學 AI 研習使用之參考考古題 PDF。</p>
+          </div>
+          <div class="extra-links">
+            <a class="extra-link" href="115學年度教師教案.xlsx" target="_blank">📗 教師教案總表</a>
+            <a class="extra-link" href="03-照片/01-教師社群雲世代/1151001數學AI研習/114-1-2七年級數學科.pdf" target="_blank">📄 七年級數學考古題</a>
+            <a class="extra-link" href="03-照片/01-教師社群雲世代/1151001數學AI研習/114-1-2七年級英語科.pdf" target="_blank">📄 七年級英語考古題</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: WORKSHEETS & DASHBOARD ================= -->
+  <section class="section" id="worksheets">
+    <div class="sec-head">
+      <div>
+        <span class="sec-badge" style="background:#E0F2FE;">SECTION 02 ・ WORKSHEETS & ANALYTICS</span>
+        <h2>📝 講義學習單 × 匿名化前後測儀表板</h2>
+        <p>支援分組學習單線上切換對照（自動標示正確 Group 編號）與高中國文前後測成效視覺化！</p>
+      </div>
+    </div>
+
+    <div class="ws-shell">
+      <div class="ws-top-tabs">
+        <button class="ws-tab active" id="tabWsEng" onclick="switchWsTab('eng')">🎃 國中英文 WSQ × 四學 5 組分組閱讀講義</button>
+        <button class="ws-tab" id="tabWsChi" onclick="switchWsTab('chi')">📈 高中國文「生活常識」前後測數據儀表板</button>
+      </div>
+
+      <!-- Panel A: English 5-Group Worksheets -->
+      <div class="ws-panel active" id="panelWsEng">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.1rem;">
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:900;">章世宣老師｜814 班《Halloween Excitement Takes over Twitter》</h3>
+            <p style="font-size:0.88rem; color:var(--slate); font-weight:600;">將 VOA / Cool English 文本拆解為 5 段任務，採「組內共學 → 跨組互學發表 → 教師導學總結」。</p>
+          </div>
+          <a class="btn-pop btn-primary btn-sm" href="02-講義學習單/章世宣國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814.docx" target="_blank">📘 開啟教師總表 DOCX</a>
+        </div>
+
+        <div class="group-tabs" id="groupTabs"></div>
+        <div class="group-detail" id="groupDetail"></div>
+      </div>
+
+      <!-- Panel B: Chinese Pre/Post Test Dashboard -->
+      <div class="ws-panel" id="panelWsChi">
+        <div class="dash-top">
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:900;">黃至渝老師｜因材網「生活常識」前測 vs 後測成效</h3>
+            <p style="font-size:0.86rem; color:var(--slate); font-weight:600;">測驗知識節點：對聯（Be-Ⅴ-2-11-01）、題辭(一)（Be-Ⅴ-2-11-02）、歇後語（6-Ⅴ-5-11-43）</p>
+          </div>
+          <span class="pii-pill">🔒 已去識別化・不呈現學生姓名</span>
+        </div>
+
+        <div class="filter-group" style="margin-bottom:1.25rem;" id="classFilterGroup">
+          <button class="filter-btn active" onclick="renderDashboard('ALL', this)">全部班級比較</button>
+          <button class="filter-btn" onclick="renderDashboard('203', this)">203 班</button>
+          <button class="filter-btn" onclick="renderDashboard('209', this)">209 班</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="chart-card">
+            <h4 id="chartTitle">📊 首次節點平均答對率（前測 vs 後測）</h4>
+            <div id="svgChartBox"></div>
+            <p style="font-size:0.78rem; color:#94A3B8; margin-top:0.65rem;">
+              註：數據計算自 <code>02-講義學習單/</code> 內 4 份因材網匯出 Excel（含已完成作答學生平均），日期為 2026 年 6 月。
+            </p>
+          </div>
+          <div class="score-side" id="scoreSideCards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: GACHA & 4-LEARNING ================= -->
+  <section class="section" id="interactive">
+    <div class="sec-head">
+      <div>
+        <span class="sec-badge" style="background:#DCFCE7;">SECTION 03 ・ INTERACTIVE LAB</span>
+        <h2>🎰 AI 教學靈感扭蛋機 × 四學導入工作流</h2>
+        <p>所有工具與策略皆真實來自錦和高中教師的 115 學年度教案，轉轉扭蛋發掘下一堂課的靈感！</p>
+      </div>
+    </div>
+
+    <div class="interactive-duo">
+      <!-- Gacha -->
+      <div class="gacha-box">
+        <div>
+          <span class="sec-badge" style="background:var(--gold);">🎲 互動扭蛋</span>
+          <h3 style="font-size:1.35rem; font-weight:900;">轉動扭蛋！抽一張錦和 AI 教學神器卡</h3>
+          <p style="font-size:0.86rem; color:var(--slate); font-weight:600;">點擊金色旋鈕，隨機獲得一份真實導入課堂的 AI 工具與教學應用點子！</p>
+        </div>
+        <div class="gacha-stage">
+          <div class="gacha-machine" id="gachaMachine">
+            <div class="gacha-dome">
+              <div class="ball" style="background:#FF5E7E; left:18px; bottom:14px;">AI</div>
+              <div class="ball" style="background:#00A8E8; left:68px; bottom:22px;">VR</div>
+              <div class="ball" style="background:#06D6A0; left:120px; bottom:12px;">Q</div>
+              <div class="ball" style="background:#FFB703; left:40px; bottom:62px;">W</div>
+              <div class="ball" style="background:#7209B7; left:98px; bottom:64px;">S</div>
+              <div class="ball" style="background:#FB8500; left:68px; bottom:108px;">★</div>
+            </div>
+            <div class="gacha-base">
+              <div class="gacha-knob" id="gachaKnob" onclick="spinGacha()" title="點擊扭蛋！"></div>
+              <span style="font-size:0.86rem; font-weight:900; color:#fff;">點我扭一顆！</span>
+            </div>
+          </div>
+          <div class="gacha-result" id="gachaResult">
+            <span class="sec-badge" style="background:var(--gold); align-self:flex-start;">✨ 準備出發</span>
+            <h4 style="font-size:1.35rem; font-weight:900; margin-bottom:0.45rem;">點擊左側金色旋鈕</h4>
+            <p style="font-size:0.96rem; color:var(--slate); font-weight:600; line-height:1.65;">內含 10 款錦和教師實戰驗證的 AI 工具與素養策略卡，每次抽取還能獲得 +5 探索點數！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Learning Switcher -->
+      <div class="four-box">
+        <div>
+          <span class="sec-badge" style="background:var(--blue); color:#fff;">🧭 四學 × AI</span>
+          <h3 style="font-size:1.35rem; font-weight:900;">錦和教師怎麼把 AI 放進「四學模式」？</h3>
+          <p style="font-size:0.86rem; color:var(--slate); font-weight:600;">點擊四個學習階段，查看跨學科教案如何引導學生從「被動複製」轉為「AI 主導與評估者」。</p>
+        </div>
+        <div class="four-tabs">
+          <button class="four-tab active" onclick="switchFour(0, this)"><span>🧑‍💻</span>課前自學</button>
+          <button class="four-tab" onclick="switchFour(1, this)"><span>🤝</span>組內共學</button>
+          <button class="four-tab" onclick="switchFour(2, this)"><span>🎤</span>組間互學</button>
+          <button class="four-tab" onclick="switchFour(3, this)"><span>🧑‍🏫</span>教師導學</button>
+        </div>
+        <div class="four-output" id="fourOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: PHOTO GALLERY & ALBUMS ================= -->
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <div>
+        <span class="sec-badge" style="background:#FEF3C7;">SECTION 04 ・ PHOTO ARCHIVE</span>
+        <h2>📸 七大計畫・活動照片實況館</h2>
+        <p>已自動合併 5 組重複資料夾並去除重複照片，涵蓋 <strong>24 場不重複活動</strong>（精選 99 張網頁高畫質快覽，點擊可放大與鍵盤切換）。</p>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="filter-btn active" id="viewPhotosBtn" onclick="switchGalleryView('photos')">🖼️ 精選照片牆</button>
+        <button class="filter-btn" id="viewAlbumsBtn" onclick="switchGalleryView('albums')">🗂️ 24 場活動清冊</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" id="galleryCatFilters">
+        <button class="filter-btn active" data-cat="ALL" onclick="filterGalleryCat('ALL', this)">全部 (99)</button>
+        <button class="filter-btn" data-cat="C1" onclick="filterGalleryCat('C1', this)">01 雲世代 (25)</button>
+        <button class="filter-btn" data-cat="C2" onclick="filterGalleryCat('C2', this)">02 AI導入 (6)</button>
+        <button class="filter-btn" data-cat="C3" onclick="filterGalleryCat('C3', this)">03 AIBook (30)</button>
+        <button class="filter-btn" data-cat="C4" onclick="filterGalleryCat('C4', this)">04 典範學校 (10)</button>
+        <button class="filter-btn" data-cat="C5" onclick="filterGalleryCat('C5', this)">05 行政AI (7)</button>
+        <button class="filter-btn" data-cat="C6" onclick="filterGalleryCat('C6', this)">06 元宇宙 (12)</button>
+        <button class="filter-btn" data-cat="C7" onclick="filterGalleryCat('C7', this)">07 數位活動 (9)</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+        <select class="select-pop" id="eventSelect" onchange="renderGalleryArea()">
+          <option value="ALL">📅 全部活動場次（24 場）</option>
+        </select>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="gallerySearch" placeholder="搜尋活動名稱或日期..." oninput="renderGalleryArea()" />
+        </div>
+      </div>
+    </div>
+
+    <div id="galleryContainer"></div>
+  </section>
+
+  <!-- ================= SECTION 5: KAHOOT QUIZ ================= -->
+  <section class="section" id="quiz">
+    <div class="quiz-container">
+      <span class="sec-badge" style="background:var(--gold); color:var(--dark);">🎮 KAHOOT! MINI CHALLENGE</span>
+      <h2 style="font-size:clamp(1.55rem, 3vw, 2.2rem); font-weight:900; margin-top:0.35rem;">錦和 AI 教學成果小挑戰（第 <span id="qIndex">1</span> / 5 題）</h2>
+      <p style="font-size:0.9rem; color:#E9D5FF; font-weight:700; margin-top:0.25rem;">考考你有多了解錦和高中 115 學年度的 AI 教學與數位創新實踐！答對每題 +10 探索點數！</p>
+
+      <div class="quiz-q-box" id="quizQuestion"></div>
+      <div class="kahoot-options" id="quizOptions"></div>
+      <p id="quizFeedback" style="margin-top:1.1rem; font-weight:900; font-size:0.96rem; min-height:1.6rem;"></p>
+      <button class="btn-pop btn-primary" id="nextQBtn" style="display:none; margin-top:0.8rem;" onclick="nextQuestion()">下一題 ➡️</button>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>新北市立錦和高級中學｜115 學年度 AI 教學教案講義成果專區</h3>
+        <p>設計風格呼應《116 閱讀磐石互動探索樂園》・所有原始檔案皆完整保留於本地資料夾，未經刪改。</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button class="btn-pop btn-secondary btn-sm" onclick="openPrivacyModal()">🔒 資料說明與隱私保護</button>
+        <a class="btn-pop btn-primary btn-sm" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">⬆️ 回到頂端</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LESSON DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="lessonModal" onclick="if(event.target===this) closeModal('lessonModal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('lessonModal')">✕</button>
+      <div id="lessonModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= RANK / BADGE MODAL ================= -->
+  <div class="modal-backdrop" id="rankModal" onclick="if(event.target===this) closeModal('rankModal')">
+    <div class="modal-card" style="max-width:520px; text-align:center;">
+      <button class="modal-close" onclick="closeModal('rankModal')">✕</button>
+      <div style="font-size:3rem; margin-bottom:0.4rem;">🏅</div>
+      <h3 style="font-size:1.5rem; font-weight:900;">AI 探索成就徽章</h3>
+      <p style="font-size:0.95rem; color:var(--slate); font-weight:700; margin:0.4rem 0 1rem;">
+        目前累計：<strong style="color:var(--pink); font-size:1.25rem;" id="modalPts">0</strong> 探索點數・等級：<strong id="modalRank">AI 探索新手</strong>
+      </p>
+      <div style="text-align:left; background:#F8FAFC; border:2.5px solid var(--dark); border-radius:16px; padding:1rem; font-size:0.88rem; font-weight:700;">
+        <div style="margin-bottom:0.45rem;">🌱 0 ~ 19 點：<strong>AI 探索新手</strong></div>
+        <div style="margin-bottom:0.45rem;">⚡ 20 ~ 49 點：<strong>數位共學達人</strong></div>
+        <div style="margin-bottom:0.45rem;">🚀 50 ~ 99 點：<strong>素養命題先鋒</strong></div>
+        <div>🏆 100+ 點：<strong>AI 創新領航員</strong></div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--slate); margin-top:0.8rem;">點擊教案摘要、切換講義與數據、轉動扭蛋、瀏覽照片或答對 Kahoot 都能累積點數！</p>
+    </div>
+  </div>
+
+  <!-- ================= PRIVACY & DATA HYGIENE MODAL ================= -->
+  <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this) closeModal('privacyModal')">
+    <div class="modal-card" style="max-width:640px;">
+      <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+      <h3 style="font-size:1.35rem; font-weight:900; margin-bottom:0.7rem;">🔒 資料整理說明與隱私保護原則</h3>
+      <div style="font-size:0.9rem; color:var(--slate); font-weight:600; display:flex; flex-direction:column; gap:0.7rem;">
+        <div style="background:#DCFCE7; border:2px solid #065F46; border-radius:14px; padding:0.85rem; color:#064E3B;">
+          <strong>✅ 已排除敏感個資檔案：</strong> 本網頁<strong>不連結、不展示</strong>含教職員遮蔽名冊與身分證後 5 碼之 <code>投票人員名冊...xlsx</code>、<code>聯繫會報桌牌製作名單.xlsx</code>，亦不顯示 <code>02-講義學習單/</code> 前後測 Excel 中的任何學生姓名（僅呈現班級匿名統計）。
+        </div>
+        <div style="background:#E0F2FE; border:2px solid #0369A1; border-radius:14px; padding:0.85rem; color:#0C4A6E;">
+          <strong>🗂️ 虛擬去重顯示：</strong> 原始資料夾中偵測到 5 組重疊活動資料夾（如 B3 研習、AIBook 期初討論、1151208 世宣/維倫觀課、1151125 正宏觀課），網頁端已自動合併去重，彙整為 <strong>24 場不重複活動</strong>，同時保留你電腦中的所有原始檔案未作更動。
+        </div>
+        <div style="background:#FEF3C7; border:2px solid #B45309; border-radius:14px; padding:0.85rem; color:#78350F;">
+          <strong>📝 清冊提醒：</strong> <code>115學年度教師教案.xlsx</code> 列有 7 位教師，其中「隋彩雲（國中客語 / AI導入教學）」目前尚缺教案檔案，頁面已標記為「待補件」。另外 <code>葉孟秀</code> 教案表頭標註為 114 年模板、<code>陳維倫</code> 教案尚待貼附活動照片，可供後續繳交前檢核參考。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="modal-backdrop" id="lightbox" onclick="if(event.target===this) closeModal('lightbox')">
+    <div class="lb-card">
+      <button class="modal-close" style="position:absolute; top:-14px; right:-14px;" onclick="closeModal('lightbox')">✕</button>
+      <div class="lb-img-wrap">
+        <button class="lb-nav lb-prev" id="lbPrev" onclick="stepLightbox(-1)">❮</button>
+        <img id="lbImg" src="" alt="活動照片放大檢視" />
+        <button class="lb-nav lb-next" id="lbNext" onclick="stepLightbox(1)">❯</button>
+      </div>
+      <div class="lb-caption">
+        <div>
+          <h3 id="lbTitle"></h3>
+          <p id="lbDesc"></p>
+        </div>
+        <div style="text-align:right; font-size:0.82rem; color:#94A3B8; font-weight:800;">
+          <span id="lbCounter"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ================= EMBEDDED DATA =================
+    const MANIFEST = {"events": [{"id": "ev01", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/08", "title": "雲世代期初會議暨研習", "desc": "115學年度雲世代數位學習教師社群期初會議與 AI 教學共備研習。", "uniquePhotoCount": 67, "videoCount": 0, "cover": "web_assets/photos/ev01_1.jpg", "sampledCount": 4, "folderRel": "03-照片/01-教師社群雲世代/1150908-雲世代期初會議暨研習"}, {"id": "ev02", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "自然科 AI 研習", "desc": "國中自然科教師運用生成式 AI 輔助備課、實驗與評量設計研習。", "uniquePhotoCount": 23, "videoCount": 0, "cover": "web_assets/photos/ev02_1.jpg", "sampledCount": 4, "folderRel": "03-照片/01-教師社群雲世代/1150929自然科AI研習"}, {"id": "ev03", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "國中自然科 Antigravity 研習", "desc": "自然科領域體驗 AI Agent 自動化教學與出題協作工作流。", "uniquePhotoCount": 5, "videoCount": 0, "cover": "web_assets/photos/ev03_1.jpg", "sampledCount": 3, "folderRel": "03-照片/01-教師社群雲世代/1150929-國中自然科antigravity研習"}, {"id": "ev04", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "數學科 AI 研習", "desc": "結合段考改題 Gem、Markdown 轉 Word 神器與 Padlet 的數學 AI 備課實作。", "uniquePhotoCount": 89, "videoCount": 0, "cover": "web_assets/photos/ev04_1.jpg", "sampledCount": 4, "folderRel": "03-照片/01-教師社群雲世代/1151001數學AI研習"}, {"id": "ev05", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "國中數學科 Antigravity 研習", "desc": "數學科社群運用 Antigravity 進行素養題與圖表繪製協作。", "uniquePhotoCount": 10, "videoCount": 0, "cover": "web_assets/photos/ev05_1.jpg", "sampledCount": 3, "folderRel": "03-照片/01-教師社群雲世代/1151001-國中數學科antigravity"}, {"id": "ev06", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "英語科 AI 研習", "desc": "英語科教師社群探討 AI 寫作批改、口說回饋與閱讀文本分級。", "uniquePhotoCount": 21, "videoCount": 0, "cover": "web_assets/photos/ev06_1.jpg", "sampledCount": 4, "folderRel": "03-照片/01-教師社群雲世代/1151005英語科AI研習"}, {"id": "ev07", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "國中英語科 Antigravity 研習", "desc": "英語科教師實作 AI 輔助命題與素養閱讀講義編排工作流。", "uniquePhotoCount": 5, "videoCount": 0, "cover": "web_assets/photos/ev07_1.jpg", "sampledCount": 3, "folderRel": "03-照片/01-教師社群雲世代/1151005-國中英語科antigravity"}, {"id": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "uniquePhotoCount": 62, "videoCount": 5, "cover": "web_assets/photos/ev08_1.jpg", "sampledCount": 6, "folderRel": "03-照片/02-AI導入示範教學計畫/1151208AI導入示範學校公開觀課"}, {"id": "ev09", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/09/03", "title": "AIBook 期初討論會", "desc": "115學年度 AIBook 團隊期初課程規劃與跨領域數位教學共備會議。", "uniquePhotoCount": 15, "videoCount": 0, "cover": "web_assets/photos/ev09_1.jpg", "sampledCount": 4, "folderRel": "03-照片/03-AIBOOK/1150903-AIBOOK期初討論會"}, {"id": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "uniquePhotoCount": 77, "videoCount": 0, "cover": "web_assets/photos/ev10_1.jpg", "sampledCount": 5, "folderRel": "03-照片/03-AIBOOK/1151028-AIbook孟秀觀課"}, {"id": "ev11", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "高中數學 AI 研習交流", "desc": "高中數學科運用 AI 工具進行圖形探索與課堂即時回饋交流。", "uniquePhotoCount": 15, "videoCount": 0, "cover": "web_assets/photos/ev11_1.jpg", "sampledCount": 3, "folderRel": "03-照片/03-AIBOOK/1151028-高中數學AI"}, {"id": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "uniquePhotoCount": 73, "videoCount": 1, "cover": "web_assets/photos/ev12_1.jpg", "sampledCount": 6, "folderRel": "03-照片/03-AIBOOK/1151030-生活中的故事地圖-密室逃脫"}, {"id": "ev13", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "正宏示範教學（高中數學公開觀課）", "desc": "高中數學葉正宏老師公開示範教學，結合平板互動與 AI 輔助推理。", "uniquePhotoCount": 47, "videoCount": 0, "cover": "web_assets/photos/ev13_1.jpg", "sampledCount": 4, "folderRel": "03-照片/03-AIBOOK/1151125-正宏示範教學"}, {"id": "ev14", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "AIBook 公開觀課：對數函數圖形", "desc": "高中數學「對數函數圖形」公開授課，學生分組操作數位探究。", "uniquePhotoCount": 12, "videoCount": 2, "cover": "web_assets/photos/ev14_1.jpg", "sampledCount": 4, "folderRel": "03-照片/03-AIBOOK/1151125-AIBook公開觀課--高中數學對數函數圖形"}, {"id": "ev15", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/12/23", "title": "耀元 AI 教學實作", "desc": "課堂導入 AI 數據視覺化（人口金字塔等）與跨工具互動生成實戰。", "uniquePhotoCount": 25, "videoCount": 1, "cover": "web_assets/photos/ev15_1.jpg", "sampledCount": 4, "folderRel": "03-照片/03-AIBOOK/1151223-耀元AI教學"}, {"id": "ev16", "cat": "C4", "catLabel": "典範學校", "date": "115/10/22", "title": "B3 數位指引教學培力工作坊（公開場）", "desc": "推動智慧學習典範學校，辦理數位教學指引公開培力工作坊。", "uniquePhotoCount": 23, "videoCount": 0, "cover": "web_assets/photos/ev16_1.jpg", "sampledCount": 4, "folderRel": "03-照片/04-典範學校/1151022-B3-數位指引教學培力工作坊-公開場"}, {"id": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "uniquePhotoCount": 143, "videoCount": 8, "cover": "web_assets/photos/ev17_1.jpg", "sampledCount": 6, "folderRel": "03-照片/04-典範學校/1151208下午典範學校公開觀課-維倫"}, {"id": "ev18", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/13", "title": "人事主任會議（AI 無記名投票系統）", "desc": "行政團隊交流 AI 輔助開發之「雙表解耦」無記名投票與智慧開票系統。", "uniquePhotoCount": 10, "videoCount": 0, "cover": "web_assets/photos/ev18_1.jpg", "sampledCount": 3, "folderRel": "03-照片/05-行政AI研習/1151113-人事主任會議"}, {"id": "ev19", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/16", "title": "行政 B3 數位指引教學培力工作坊", "desc": "校內行政團隊參與 B3 數位指引培力，強化數位領導與行政 AI 賦能。", "uniquePhotoCount": 35, "videoCount": 0, "cover": "web_assets/photos/ev19_1.jpg", "sampledCount": 4, "folderRel": "03-照片/05-行政AI研習/1151116-B3數位指引教學培力工作坊"}, {"id": "ev20", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/05", "title": "實習老師 VR 研習", "desc": "實習教師體驗 VR 虛擬實境設備與沉浸式課程設計操作。", "uniquePhotoCount": 42, "videoCount": 0, "cover": "web_assets/photos/ev20_1.jpg", "sampledCount": 4, "folderRel": "03-照片/06-元宇宙沉浸式/1151105-實習老師VR研習"}, {"id": "ev21", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/19", "title": "沉浸式體驗教學實作", "desc": "師生操作沉浸式 VR 頭盔與互動教學場景，培養空間感與臨場探究力。", "uniquePhotoCount": 15, "videoCount": 0, "cover": "web_assets/photos/ev21_1.jpg", "sampledCount": 4, "folderRel": "03-照片/06-元宇宙沉浸式/1151119-沉浸式體驗教學實作"}, {"id": "ev22", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/26", "title": "沉浸式教學跨校授課研習", "desc": "跨校交流沉浸式教學策略，展現元宇宙融入學科課程的多元樣貌。", "uniquePhotoCount": 48, "videoCount": 3, "cover": "web_assets/photos/ev22_1.jpg", "sampledCount": 4, "folderRel": "03-照片/06-元宇宙沉浸式/1151126沉浸式教學跨校授課研習"}, {"id": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "uniquePhotoCount": 36, "videoCount": 0, "cover": "web_assets/photos/ev23_1.jpg", "sampledCount": 5, "folderRel": "03-照片/07-數位教學上課及活動照片/1151027-科普閱讀大挑戰"}, {"id": "ev24", "cat": "C7", "catLabel": "數位教學活動", "date": "115/11/15", "title": "國七彈性課程數位實作", "desc": "國七彈性課程融入平板數位學習，培養學生自主查詢與團隊表達力。", "uniquePhotoCount": 8, "videoCount": 1, "cover": "web_assets/photos/ev24_1.jpg", "sampledCount": 4, "folderRel": "03-照片/07-數位教學上課及活動照片/1151115國七彈性課程"}], "photos": [{"id": "ev01_1", "evId": "ev01", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/08", "title": "雲世代期初會議暨研習", "desc": "115學年度雲世代數位學習教師社群期初會議與 AI 教學共備研習。", "src": "web_assets/photos/ev01_1.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150908雲世代期初會議_260909_21.jpg"}, {"id": "ev01_2", "evId": "ev01", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/08", "title": "雲世代期初會議暨研習", "desc": "115學年度雲世代數位學習教師社群期初會議與 AI 教學共備研習。", "src": "web_assets/photos/ev01_2.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150908雲世代期初會議_260909_33.jpg"}, {"id": "ev01_3", "evId": "ev01", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/08", "title": "雲世代期初會議暨研習", "desc": "115學年度雲世代數位學習教師社群期初會議與 AI 教學共備研習。", "src": "web_assets/photos/ev01_3.jpg", "w": 825, "h": 1100, "origName": "LINE_ALBUM_1150908雲世代期初會議_260909_46.jpg"}, {"id": "ev01_4", "evId": "ev01", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/08", "title": "雲世代期初會議暨研習", "desc": "115學年度雲世代數位學習教師社群期初會議與 AI 教學共備研習。", "src": "web_assets/photos/ev01_4.jpg", "w": 825, "h": 1100, "origName": "LINE_ALBUM_1150908雲世代期初會議_260909_58.jpg"}, {"id": "ev02_1", "evId": "ev02", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "自然科 AI 研習", "desc": "國中自然科教師運用生成式 AI 輔助備課、實驗與評量設計研習。", "src": "web_assets/photos/ev02_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1150929自然科研習_260929_2.jpg"}, {"id": "ev02_2", "evId": "ev02", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "自然科 AI 研習", "desc": "國中自然科教師運用生成式 AI 輔助備課、實驗與評量設計研習。", "src": "web_assets/photos/ev02_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1150929自然科研習_260929_7.jpg"}, {"id": "ev02_3", "evId": "ev02", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "自然科 AI 研習", "desc": "國中自然科教師運用生成式 AI 輔助備課、實驗與評量設計研習。", "src": "web_assets/photos/ev02_3.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150929自然科研習_260930_10.jpg"}, {"id": "ev02_4", "evId": "ev02", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "自然科 AI 研習", "desc": "國中自然科教師運用生成式 AI 輔助備課、實驗與評量設計研習。", "src": "web_assets/photos/ev02_4.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150929自然科研習_260930_5.jpg"}, {"id": "ev03_1", "evId": "ev03", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "國中自然科 Antigravity 研習", "desc": "自然科領域體驗 AI Agent 自動化教學與出題協作工作流。", "src": "web_assets/photos/ev03_1.jpg", "w": 1100, "h": 825, "origName": "829196348_28432385026372649_2556207498923557348_n.jpg"}, {"id": "ev03_2", "evId": "ev03", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "國中自然科 Antigravity 研習", "desc": "自然科領域體驗 AI Agent 自動化教學與出題協作工作流。", "src": "web_assets/photos/ev03_2.jpg", "w": 1100, "h": 825, "origName": "829196383_28432385759705909_4957239614551917200_n.jpg"}, {"id": "ev03_3", "evId": "ev03", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/09/29", "title": "國中自然科 Antigravity 研習", "desc": "自然科領域體驗 AI Agent 自動化教學與出題協作工作流。", "src": "web_assets/photos/ev03_3.jpg", "w": 1100, "h": 825, "origName": "829196568_28432386759705809_2764887602814944749_n.jpg"}, {"id": "ev04_1", "evId": "ev04", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "數學科 AI 研習", "desc": "結合段考改題 Gem、Markdown 轉 Word 神器與 Padlet 的數學 AI 備課實作。", "src": "web_assets/photos/ev04_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151001 數學科研習_261001_26.jpg"}, {"id": "ev04_2", "evId": "ev04", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "數學科 AI 研習", "desc": "結合段考改題 Gem、Markdown 轉 Word 神器與 Padlet 的數學 AI 備課實作。", "src": "web_assets/photos/ev04_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151001 數學科研習_261001_41.jpg"}, {"id": "ev04_3", "evId": "ev04", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "數學科 AI 研習", "desc": "結合段考改題 Gem、Markdown 轉 Word 神器與 Padlet 的數學 AI 備課實作。", "src": "web_assets/photos/ev04_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151001 數學科研習_261001_58.jpg"}, {"id": "ev04_4", "evId": "ev04", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "數學科 AI 研習", "desc": "結合段考改題 Gem、Markdown 轉 Word 神器與 Padlet 的數學 AI 備課實作。", "src": "web_assets/photos/ev04_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151001 數學科研習_261001_73.jpg"}, {"id": "ev05_1", "evId": "ev05", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "國中數學科 Antigravity 研習", "desc": "數學科社群運用 Antigravity 進行素養題與圖表繪製協作。", "src": "web_assets/photos/ev05_1.jpg", "w": 1100, "h": 825, "origName": "829542381_28456371623973989_3750317715953911923_n.jpg"}, {"id": "ev05_2", "evId": "ev05", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "國中數學科 Antigravity 研習", "desc": "數學科社群運用 Antigravity 進行素養題與圖表繪製協作。", "src": "web_assets/photos/ev05_2.jpg", "w": 1100, "h": 825, "origName": "830050322_28456371907307294_7855536779153084899_n.jpg"}, {"id": "ev05_3", "evId": "ev05", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/01", "title": "國中數學科 Antigravity 研習", "desc": "數學科社群運用 Antigravity 進行素養題與圖表繪製協作。", "src": "web_assets/photos/ev05_3.jpg", "w": 1100, "h": 825, "origName": "831622743_28456361100641708_8394323015619603959_n.jpg"}, {"id": "ev06_1", "evId": "ev06", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "英語科 AI 研習", "desc": "英語科教師社群探討 AI 寫作批改、口說回饋與閱讀文本分級。", "src": "web_assets/photos/ev06_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151005英語課AI研習_261005_13.jpg"}, {"id": "ev06_2", "evId": "ev06", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "英語科 AI 研習", "desc": "英語科教師社群探討 AI 寫作批改、口說回饋與閱讀文本分級。", "src": "web_assets/photos/ev06_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151005英語課AI研習_261005_17.jpg"}, {"id": "ev06_3", "evId": "ev06", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "英語科 AI 研習", "desc": "英語科教師社群探討 AI 寫作批改、口說回饋與閱讀文本分級。", "src": "web_assets/photos/ev06_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151005英語課AI研習_261005_20.jpg"}, {"id": "ev06_4", "evId": "ev06", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "英語科 AI 研習", "desc": "英語科教師社群探討 AI 寫作批改、口說回饋與閱讀文本分級。", "src": "web_assets/photos/ev06_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151005英語課AI研習_261005_5.jpg"}, {"id": "ev07_1", "evId": "ev07", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "國中英語科 Antigravity 研習", "desc": "英語科教師實作 AI 輔助命題與素養閱讀講義編排工作流。", "src": "web_assets/photos/ev07_1.jpg", "w": 1100, "h": 825, "origName": "833926765_28505964685681349_6342437822546946173_n.jpg"}, {"id": "ev07_2", "evId": "ev07", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "國中英語科 Antigravity 研習", "desc": "英語科教師實作 AI 輔助命題與素養閱讀講義編排工作流。", "src": "web_assets/photos/ev07_2.jpg", "w": 1100, "h": 825, "origName": "834968440_28505964389014712_3411791354658060871_n.jpg"}, {"id": "ev07_3", "evId": "ev07", "cat": "C1", "catLabel": "教師社群雲世代", "date": "115/10/05", "title": "國中英語科 Antigravity 研習", "desc": "英語科教師實作 AI 輔助命題與素養閱讀講義編排工作流。", "src": "web_assets/photos/ev07_3.jpg", "w": 1100, "h": 825, "origName": "836859753_28505964405681377_2735373976957811168_n.jpg"}, {"id": "ev08_1", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_1.jpg", "w": 1100, "h": 824, "origName": "IMG_4804.JPG"}, {"id": "ev08_2", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_2.jpg", "w": 1100, "h": 824, "origName": "IMG_4812.JPG"}, {"id": "ev08_3", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_3.jpg", "w": 825, "h": 1100, "origName": "IMG_8322.HEIC"}, {"id": "ev08_4", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_4.jpg", "w": 1100, "h": 824, "origName": "IMG_8331.HEIC"}, {"id": "ev08_5", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_5.jpg", "w": 824, "h": 1100, "origName": "IMG_8341.HEIC"}, {"id": "ev08_6", "evId": "ev08", "cat": "C2", "catLabel": "AI導入示範教學計畫", "date": "115/12/08", "title": "AI導入示範學校公開觀課（章世宣）", "desc": "八年級英語《Festival Exhibition》公開觀課，整合 CoolEnglish AI 與 HiTeach 互動發表。", "src": "web_assets/photos/ev08_6.jpg", "w": 1100, "h": 824, "origName": "IMG_8354.HEIC"}, {"id": "ev09_1", "evId": "ev09", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/09/03", "title": "AIBook 期初討論會", "desc": "115學年度 AIBook 團隊期初課程規劃與跨領域數位教學共備會議。", "src": "web_assets/photos/ev09_1.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150903 AIBOOKS期初討論會_260909_12.jpg"}, {"id": "ev09_2", "evId": "ev09", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/09/03", "title": "AIBook 期初討論會", "desc": "115學年度 AIBook 團隊期初課程規劃與跨領域數位教學共備會議。", "src": "web_assets/photos/ev09_2.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150903 AIBOOKS期初討論會_260909_15.jpg"}, {"id": "ev09_3", "evId": "ev09", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/09/03", "title": "AIBook 期初討論會", "desc": "115學年度 AIBook 團隊期初課程規劃與跨領域數位教學共備會議。", "src": "web_assets/photos/ev09_3.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150903 AIBOOKS期初討論會_260909_3.jpg"}, {"id": "ev09_4", "evId": "ev09", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/09/03", "title": "AIBook 期初討論會", "desc": "115學年度 AIBook 團隊期初課程規劃與跨領域數位教學共備會議。", "src": "web_assets/photos/ev09_4.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1150903 AIBOOKS期初討論會_260909_6.jpg"}, {"id": "ev10_1", "evId": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "src": "web_assets/photos/ev10_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028鏡頭下的微光：以AR2VR實踐優質教育_261029_21.jpg"}, {"id": "ev10_2", "evId": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "src": "web_assets/photos/ev10_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028鏡頭下的微光：以AR2VR實踐優質教育_261029_32.jpg"}, {"id": "ev10_3", "evId": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "src": "web_assets/photos/ev10_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028鏡頭下的微光：以AR2VR實踐優質教育_261029_44.jpg"}, {"id": "ev10_4", "evId": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "src": "web_assets/photos/ev10_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028鏡頭下的微光：以AR2VR實踐優質教育_261029_56.jpg"}, {"id": "ev10_5", "evId": "ev10", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "AIBook 孟秀觀課", "desc": "高一地理多元選修《生活中的故事地圖》公開觀課與科技輔助自主學習。", "src": "web_assets/photos/ev10_5.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028鏡頭下的微光：以AR2VR實踐優質教育_261029_67.jpg"}, {"id": "ev11_1", "evId": "ev11", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "高中數學 AI 研習交流", "desc": "高中數學科運用 AI 工具進行圖形探索與課堂即時回饋交流。", "src": "web_assets/photos/ev11_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028數學科研習_261028_13.jpg"}, {"id": "ev11_2", "evId": "ev11", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "高中數學 AI 研習交流", "desc": "高中數學科運用 AI 工具進行圖形探索與課堂即時回饋交流。", "src": "web_assets/photos/ev11_2.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1151028數學科研習_261028_2.jpg"}, {"id": "ev11_3", "evId": "ev11", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/28", "title": "高中數學 AI 研習交流", "desc": "高中數學科運用 AI 工具進行圖形探索與課堂即時回饋交流。", "src": "web_assets/photos/ev11_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151028數學科研習_261028_5.jpg"}, {"id": "ev12_1", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_1.jpg", "w": 824, "h": 1100, "origName": "IMG_0315.JPG"}, {"id": "ev12_2", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_2.jpg", "w": 824, "h": 1100, "origName": "IMG_0326.JPG"}, {"id": "ev12_3", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_3.jpg", "w": 824, "h": 1100, "origName": "IMG_0337.JPG"}, {"id": "ev12_4", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_4.jpg", "w": 1100, "h": 824, "origName": "IMG_0347.JPG"}, {"id": "ev12_5", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_5.jpg", "w": 824, "h": 1100, "origName": "IMG_0357.JPG"}, {"id": "ev12_6", "evId": "ev12", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/10/30", "title": "生活中的故事地圖：密室逃脫", "desc": "學生運用 Insta360 與 Makar VR 打造校園實境解謎密室逃脫成果體驗。", "src": "web_assets/photos/ev12_6.jpg", "w": 1100, "h": 824, "origName": "IMG_0368.JPG"}, {"id": "ev13_1", "evId": "ev13", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "正宏示範教學（高中數學公開觀課）", "desc": "高中數學葉正宏老師公開示範教學，結合平板互動與 AI 輔助推理。", "src": "web_assets/photos/ev13_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151125_261125_11.jpg"}, {"id": "ev13_2", "evId": "ev13", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "正宏示範教學（高中數學公開觀課）", "desc": "高中數學葉正宏老師公開示範教學，結合平板互動與 AI 輔助推理。", "src": "web_assets/photos/ev13_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151125_261125_2.jpg"}, {"id": "ev13_3", "evId": "ev13", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "正宏示範教學（高中數學公開觀課）", "desc": "高中數學葉正宏老師公開示範教學，結合平板互動與 AI 輔助推理。", "src": "web_assets/photos/ev13_3.jpg", "w": 1100, "h": 618, "origName": "LINE_ALBUM_1151125_261125_29.jpg"}, {"id": "ev13_4", "evId": "ev13", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "正宏示範教學（高中數學公開觀課）", "desc": "高中數學葉正宏老師公開示範教學，結合平板互動與 AI 輔助推理。", "src": "web_assets/photos/ev13_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151125_261125_37.jpg"}, {"id": "ev14_1", "evId": "ev14", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "AIBook 公開觀課：對數函數圖形", "desc": "高中數學「對數函數圖形」公開授課，學生分組操作數位探究。", "src": "web_assets/photos/ev14_1.jpg", "w": 1100, "h": 824, "origName": "IMG_8265.HEIC"}, {"id": "ev14_2", "evId": "ev14", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "AIBook 公開觀課：對數函數圖形", "desc": "高中數學「對數函數圖形」公開授課，學生分組操作數位探究。", "src": "web_assets/photos/ev14_2.jpg", "w": 1100, "h": 824, "origName": "IMG_8268.HEIC"}, {"id": "ev14_3", "evId": "ev14", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "AIBook 公開觀課：對數函數圖形", "desc": "高中數學「對數函數圖形」公開授課，學生分組操作數位探究。", "src": "web_assets/photos/ev14_3.jpg", "w": 1100, "h": 824, "origName": "IMG_8271.HEIC"}, {"id": "ev14_4", "evId": "ev14", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/11/25", "title": "AIBook 公開觀課：對數函數圖形", "desc": "高中數學「對數函數圖形」公開授課，學生分組操作數位探究。", "src": "web_assets/photos/ev14_4.jpg", "w": 1100, "h": 824, "origName": "IMG_8273.HEIC"}, {"id": "ev15_1", "evId": "ev15", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/12/23", "title": "耀元 AI 教學實作", "desc": "課堂導入 AI 數據視覺化（人口金字塔等）與跨工具互動生成實戰。", "src": "web_assets/photos/ev15_1.jpg", "w": 1100, "h": 824, "origName": "IMG_8453.HEIC"}, {"id": "ev15_2", "evId": "ev15", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/12/23", "title": "耀元 AI 教學實作", "desc": "課堂導入 AI 數據視覺化（人口金字塔等）與跨工具互動生成實戰。", "src": "web_assets/photos/ev15_2.jpg", "w": 1100, "h": 824, "origName": "IMG_8459.HEIC"}, {"id": "ev15_3", "evId": "ev15", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/12/23", "title": "耀元 AI 教學實作", "desc": "課堂導入 AI 數據視覺化（人口金字塔等）與跨工具互動生成實戰。", "src": "web_assets/photos/ev15_3.jpg", "w": 1100, "h": 824, "origName": "IMG_8463.HEIC"}, {"id": "ev15_4", "evId": "ev15", "cat": "C3", "catLabel": "AIBOOK 示範計畫", "date": "115/12/23", "title": "耀元 AI 教學實作", "desc": "課堂導入 AI 數據視覺化（人口金字塔等）與跨工具互動生成實戰。", "src": "web_assets/photos/ev15_4.jpg", "w": 1100, "h": 825, "origName": "IMG_8468.HEIC"}, {"id": "ev16_1", "evId": "ev16", "cat": "C4", "catLabel": "典範學校", "date": "115/10/22", "title": "B3 數位指引教學培力工作坊（公開場）", "desc": "推動智慧學習典範學校，辦理數位教學指引公開培力工作坊。", "src": "web_assets/photos/ev16_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151022-B3數位指引教學研習_261022_13.jpg"}, {"id": "ev16_2", "evId": "ev16", "cat": "C4", "catLabel": "典範學校", "date": "115/10/22", "title": "B3 數位指引教學培力工作坊（公開場）", "desc": "推動智慧學習典範學校，辦理數位教學指引公開培力工作坊。", "src": "web_assets/photos/ev16_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151022-B3數位指引教學研習_261022_18.jpg"}, {"id": "ev16_3", "evId": "ev16", "cat": "C4", "catLabel": "典範學校", "date": "115/10/22", "title": "B3 數位指引教學培力工作坊（公開場）", "desc": "推動智慧學習典範學校，辦理數位教學指引公開培力工作坊。", "src": "web_assets/photos/ev16_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151022-B3數位指引教學研習_261022_21.jpg"}, {"id": "ev16_4", "evId": "ev16", "cat": "C4", "catLabel": "典範學校", "date": "115/10/22", "title": "B3 數位指引教學培力工作坊（公開場）", "desc": "推動智慧學習典範學校，辦理數位教學指引公開培力工作坊。", "src": "web_assets/photos/ev16_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151022-B3數位指引教學研習_261022_5.jpg"}, {"id": "ev17_1", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_1.jpg", "w": 1100, "h": 824, "origName": "IMG_4841.JPG"}, {"id": "ev17_2", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_2.jpg", "w": 1100, "h": 824, "origName": "IMG_4862.JPG"}, {"id": "ev17_3", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_3.jpg", "w": 1100, "h": 824, "origName": "IMG_8369.HEIC"}, {"id": "ev17_4", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_4.jpg", "w": 1100, "h": 824, "origName": "IMG_8389.HEIC"}, {"id": "ev17_5", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_5.jpg", "w": 1100, "h": 824, "origName": "IMG_8412.HEIC"}, {"id": "ev17_6", "evId": "ev17", "cat": "C4", "catLabel": "典範學校", "date": "115/12/08", "title": "典範學校公開觀課（陳維倫）", "desc": "高二探究與實作《AI 虛擬主播：跨時空的科學家訪談》典範公開觀課。", "src": "web_assets/photos/ev17_6.jpg", "w": 824, "h": 1100, "origName": "IMG_4976.JPG"}, {"id": "ev18_1", "evId": "ev18", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/13", "title": "人事主任會議（AI 無記名投票系統）", "desc": "行政團隊交流 AI 輔助開發之「雙表解耦」無記名投票與智慧開票系統。", "src": "web_assets/photos/ev18_1.jpg", "w": 1100, "h": 825, "origName": "S__20733964_0.jpg"}, {"id": "ev18_2", "evId": "ev18", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/13", "title": "人事主任會議（AI 無記名投票系統）", "desc": "行政團隊交流 AI 輔助開發之「雙表解耦」無記名投票與智慧開票系統。", "src": "web_assets/photos/ev18_2.jpg", "w": 1100, "h": 825, "origName": "S__20733966_0.jpg"}, {"id": "ev18_3", "evId": "ev18", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/13", "title": "人事主任會議（AI 無記名投票系統）", "desc": "行政團隊交流 AI 輔助開發之「雙表解耦」無記名投票與智慧開票系統。", "src": "web_assets/photos/ev18_3.jpg", "w": 1100, "h": 825, "origName": "S__20733969_0.jpg"}, {"id": "ev19_1", "evId": "ev19", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/16", "title": "行政 B3 數位指引教學培力工作坊", "desc": "校內行政團隊參與 B3 數位指引培力，強化數位領導與行政 AI 賦能。", "src": "web_assets/photos/ev19_1.jpg", "w": 1100, "h": 824, "origName": "IMG_8211.HEIC"}, {"id": "ev19_2", "evId": "ev19", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/16", "title": "行政 B3 數位指引教學培力工作坊", "desc": "校內行政團隊參與 B3 數位指引培力，強化數位領導與行政 AI 賦能。", "src": "web_assets/photos/ev19_2.jpg", "w": 1100, "h": 824, "origName": "IMG_8218.HEIC"}, {"id": "ev19_3", "evId": "ev19", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/16", "title": "行政 B3 數位指引教學培力工作坊", "desc": "校內行政團隊參與 B3 數位指引培力，強化數位領導與行政 AI 賦能。", "src": "web_assets/photos/ev19_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151116B3數位指引培力工作坊-行政_261116_13.jpg"}, {"id": "ev19_4", "evId": "ev19", "cat": "C5", "catLabel": "行政 AI 研習", "date": "115/11/16", "title": "行政 B3 數位指引教學培力工作坊", "desc": "校內行政團隊參與 B3 數位指引培力，強化數位領導與行政 AI 賦能。", "src": "web_assets/photos/ev19_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151116B3數位指引培力工作坊-行政_261116_2.jpg"}, {"id": "ev20_1", "evId": "ev20", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/05", "title": "實習老師 VR 研習", "desc": "實習教師體驗 VR 虛擬實境設備與沉浸式課程設計操作。", "src": "web_assets/photos/ev20_1.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151105PBL輔助沈浸式教學研習_261105_17.jpg"}, {"id": "ev20_2", "evId": "ev20", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/05", "title": "實習老師 VR 研習", "desc": "實習教師體驗 VR 虛擬實境設備與沉浸式課程設計操作。", "src": "web_assets/photos/ev20_2.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151105PBL輔助沈浸式教學研習_261105_24.jpg"}, {"id": "ev20_3", "evId": "ev20", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/05", "title": "實習老師 VR 研習", "desc": "實習教師體驗 VR 虛擬實境設備與沉浸式課程設計操作。", "src": "web_assets/photos/ev20_3.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151105PBL輔助沈浸式教學研習_261105_32.jpg"}, {"id": "ev20_4", "evId": "ev20", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/05", "title": "實習老師 VR 研習", "desc": "實習教師體驗 VR 虛擬實境設備與沉浸式課程設計操作。", "src": "web_assets/photos/ev20_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151105PBL輔助沈浸式教學研習_261105_4.jpg"}, {"id": "ev21_1", "evId": "ev21", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/19", "title": "沉浸式體驗教學實作", "desc": "師生操作沉浸式 VR 頭盔與互動教學場景，培養空間感與臨場探究力。", "src": "web_assets/photos/ev21_1.jpg", "w": 1100, "h": 824, "origName": "IMG_8224.HEIC"}, {"id": "ev21_2", "evId": "ev21", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/19", "title": "沉浸式體驗教學實作", "desc": "師生操作沉浸式 VR 頭盔與互動教學場景，培養空間感與臨場探究力。", "src": "web_assets/photos/ev21_2.jpg", "w": 1100, "h": 825, "origName": "IMG_8227.HEIC"}, {"id": "ev21_3", "evId": "ev21", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/19", "title": "沉浸式體驗教學實作", "desc": "師生操作沉浸式 VR 頭盔與互動教學場景，培養空間感與臨場探究力。", "src": "web_assets/photos/ev21_3.jpg", "w": 1100, "h": 825, "origName": "IMG_8229.HEIC"}, {"id": "ev21_4", "evId": "ev21", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/19", "title": "沉浸式體驗教學實作", "desc": "師生操作沉浸式 VR 頭盔與互動教學場景，培養空間感與臨場探究力。", "src": "web_assets/photos/ev21_4.jpg", "w": 1100, "h": 825, "origName": "IMG_8232.HEIC"}, {"id": "ev22_1", "evId": "ev22", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/26", "title": "沉浸式教學跨校授課研習", "desc": "跨校交流沉浸式教學策略，展現元宇宙融入學科課程的多元樣貌。", "src": "web_assets/photos/ev22_1.jpg", "w": 1100, "h": 825, "origName": "IMG_8133.HEIC"}, {"id": "ev22_2", "evId": "ev22", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/26", "title": "沉浸式教學跨校授課研習", "desc": "跨校交流沉浸式教學策略，展現元宇宙融入學科課程的多元樣貌。", "src": "web_assets/photos/ev22_2.jpg", "w": 1100, "h": 824, "origName": "IMG_8143.HEIC"}, {"id": "ev22_3", "evId": "ev22", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/26", "title": "沉浸式教學跨校授課研習", "desc": "跨校交流沉浸式教學策略，展現元宇宙融入學科課程的多元樣貌。", "src": "web_assets/photos/ev22_3.jpg", "w": 1100, "h": 825, "origName": "IMG_8152.HEIC"}, {"id": "ev22_4", "evId": "ev22", "cat": "C6", "catLabel": "元宇宙沉浸式", "date": "115/11/26", "title": "沉浸式教學跨校授課研習", "desc": "跨校交流沉浸式教學策略，展現元宇宙融入學科課程的多元樣貌。", "src": "web_assets/photos/ev22_4.jpg", "w": 1100, "h": 825, "origName": "LINE_ALBUM_1151126沈浸式線上討論_261204_18.jpg"}, {"id": "ev23_1", "evId": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "src": "web_assets/photos/ev23_1.jpg", "w": 1100, "h": 825, "origName": "195688_0.jpg"}, {"id": "ev23_2", "evId": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "src": "web_assets/photos/ev23_2.jpg", "w": 1100, "h": 825, "origName": "195702_0.jpg"}, {"id": "ev23_3", "evId": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "src": "web_assets/photos/ev23_3.jpg", "w": 1100, "h": 825, "origName": "195747_0.jpg"}, {"id": "ev23_4", "evId": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "src": "web_assets/photos/ev23_4.jpg", "w": 1100, "h": 825, "origName": "195752_0.jpg"}, {"id": "ev23_5", "evId": "ev23", "cat": "C7", "catLabel": "數位教學活動", "date": "115/10/27", "title": "科普閱讀大挑戰", "desc": "結合數位載具與科普素養文本，透過遊戲化挑戰點燃學生閱讀探究熱情。", "src": "web_assets/photos/ev23_5.jpg", "w": 1100, "h": 825, "origName": "195770_0.jpg"}, {"id": "ev24_1", "evId": "ev24", "cat": "C7", "catLabel": "數位教學活動", "date": "115/11/15", "title": "國七彈性課程數位實作", "desc": "國七彈性課程融入平板數位學習，培養學生自主查詢與團隊表達力。", "src": "web_assets/photos/ev24_1.jpg", "w": 1100, "h": 618, "origName": "IMG_8116.JPG"}, {"id": "ev24_2", "evId": "ev24", "cat": "C7", "catLabel": "數位教學活動", "date": "115/11/15", "title": "國七彈性課程數位實作", "desc": "國七彈性課程融入平板數位學習，培養學生自主查詢與團隊表達力。", "src": "web_assets/photos/ev24_2.jpg", "w": 824, "h": 1100, "origName": "IMG_8119.HEIC"}, {"id": "ev24_3", "evId": "ev24", "cat": "C7", "catLabel": "數位教學活動", "date": "115/11/15", "title": "國七彈性課程數位實作", "desc": "國七彈性課程融入平板數位學習，培養學生自主查詢與團隊表達力。", "src": "web_assets/photos/ev24_3.jpg", "w": 824, "h": 1100, "origName": "IMG_8120.HEIC"}, {"id": "ev24_4", "evId": "ev24", "cat": "C7", "catLabel": "數位教學活動", "date": "115/11/15", "title": "國七彈性課程數位實作", "desc": "國七彈性課程融入平板數位學習，培養學生自主查詢與團隊表達力。", "src": "web_assets/photos/ev24_4.jpg", "w": 1100, "h": 618, "origName": "IMG_E8116.JPG"}]};
+
+    const LESSONS = [
+      {
+        id: 'huang',
+        teacher: '黃至渝（跨校團隊：北一女郭碧娟、新店李菁菁、錦和黃至渝）',
+        subject: '高中國文',
+        grade: '高中（搭配 203/209 班實測）',
+        periods: '跨節次整合閱讀與寫作',
+        program: '績優教案徵選',
+        award: '🏆 教育部績優教案',
+        title: 'SEL 有感寫作：〈岳陽樓記〉裡的換位思考',
+        cover: 'web_assets/docs/lesson_huang.jpg',
+        pages: '62 頁',
+        pdf: '01-教案/黃至渝團隊教案-SEL有感寫作岳陽樓記裡的換位思考.pdf',
+        docx: null,
+        tags: ['SEL 社會情緒', '5W1H', 'WOW 故事檢核', 'ORID', 'AI 小家教', '因材網前後測'],
+        summary: '緊扣經典古文〈岳陽樓記〉與 115 學測國寫情意題「換位思考：隔在我們之間的種種」，結合 SEL 社會情緒學習，運用 5W1H、WOW 故事檢核表與 ORID 鷹架，並導入 AI 小家教輔助學生修訂寫作作品。',
+        workflow: '文本 5W1H 精讀 ➔ SEL 換位思考 ➔ 寫作鷹架（ORID / WOW）➔ AI 小家教個別回饋修潤 ➔ 因材網生活常識前後測驗證',
+        note: '註：總表「參加計畫」欄空白，獲獎欄標記為「115年教育部推動教育AI及數位學習績優教案」。',
+        pending: false,
+        color: '#FFE4E6'
+      },
+      {
+        id: 'chang',
+        teacher: '章世宣 老師',
+        subject: '國中英語',
+        grade: '八年級（819 班・24 人）',
+        periods: '單元共 7 節（每節 45 分鐘）',
+        program: 'AI導入教學',
+        award: null,
+        title: 'Festival Exhibition 節慶展覽科技輔助教學',
+        cover: 'web_assets/docs/lesson_chang.jpg',
+        pages: '5 頁',
+        pdf: '01-教案/章世宣-Festival Exhibition 節慶展覽科技輔助教學.pdf',
+        docx: null,
+        tags: ['CoolEnglish AI 寫作', '篇章口說評測', 'HiTeach', '同儕互評'],
+        summary: '透過科技輔助與 AI 工具降低學生在英語寫作與口說導覽上的學習焦慮。以「Festival Exhibition」為主題，讓學生獲得即時文法修訂與發音語調診斷，並在智慧教室中進行展示與同儕互評。',
+        workflow: '節慶主題探索 ➔ CoolEnglish AI 寫作助手修訂 ➔ 篇章口說評測反覆練習 ➔ HiTeach 即時派發、發表與互評',
+        note: '搭配 814 班《Halloween Excitement Takes over Twitter》WSQ × 四學 5 組分組講義與 115/12/08 公開觀課實況。',
+        pending: false,
+        color: '#FEF3C7'
+      },
+      {
+        id: 'wu',
+        teacher: '吳昕妍 老師',
+        subject: '高中英語（校訂必修）',
+        grade: '高一（106 班・33 人）',
+        periods: '共 12 節（每節 50 分鐘）',
+        program: 'AI導入教學',
+        award: null,
+        title: 'Reading beyond Words: The Little Prince',
+        cover: 'web_assets/docs/lesson_wu.jpg',
+        pages: '6 頁',
+        pdf: '01-教案/吳昕妍_-Reading beyond Words The Little Prince.pdf',
+        docx: null,
+        tags: ['生成式 AI', '四學模式', 'AI 採納決策檢核表', '批判思辨'],
+        summary: '針對生成式 AI 易造成的「直接複製貼上」惰性，透過《小王子》經典文學延伸創作，引導學生先獨立擬稿與小組討論，再審查 AI 建議並填寫「決策檢核表」，成為 AI 的主導與評估者。',
+        workflow: '奠定提問素養 ➔ 文本精讀與發想故事 ➔ AI 指令創作＋決策檢核表（決定採納與否及理由）➔ 小組發表與反思',
+        note: null,
+        pending: false,
+        color: '#FEF3C7'
+      },
+      {
+        id: 'cheny',
+        teacher: '陳曄 老師',
+        subject: '高中歷史探究與實作',
+        grade: '高二（201~205 班・34 人）',
+        periods: '共 3 節（每節 50 分鐘）',
+        program: 'AI導入教學',
+        award: null,
+        title: '我的家人與他／她的求學路（歷史口述訪談探究與實作）',
+        cover: 'web_assets/docs/lesson_cheny.jpg',
+        pages: '12 頁（圖片型 PDF）',
+        pdf: '01-教案/陳曄--歷史探究與實作.pdf',
+        docx: null,
+        tags: ['ChatGPT × Gemini', '交叉審查', '口述歷史', '生命史沙龍'],
+        summary: '結合口述歷史探究與跨世代關懷，以學生家人求學經歷為起點。透過 ChatGPT 與 Gemini 交叉比較擬定訪網，要求學生檢視史實與誘導式提問，落實「AI 輔助探究，而非取代思考」。',
+        workflow: '課前準備 ➔ 口述文本共讀與海報 ➔ 訪談方法與倫理 ➔ AI 雙平台擬定與審查訪網 ➔ 實地訪談整理 ➔ 生命史沙龍分享',
+        note: '註：此檔為 12 頁純圖片型 PDF（0 文字層），若需全文檢索建議另行 OCR 處理。',
+        pending: false,
+        color: '#FEF3C7'
+      },
+      {
+        id: 'chenwl',
+        teacher: '陳維倫、盧群益 老師',
+        subject: '自然科學／資訊科技（跨領域專題）',
+        grade: '高二',
+        periods: '共 4 節（200 分鐘）',
+        program: '智慧學習典範',
+        award: null,
+        title: 'AI 虛擬主播實作：跨時空的科學家訪談',
+        cover: 'web_assets/docs/lesson_chenwl.jpg',
+        pages: '9 頁',
+        pdf: '01-教案/陳維倫-115年高中教案設計_AI 虛擬主播實作：跨時空的科學家訪談.pdf',
+        docx: '01-教案/陳維倫-115年高中教案設計_AI 虛擬主播實作：跨時空的科學家訪談.docx',
+        tags: ['因材網 AI 學伴', 'Clipchamp', 'Canva 魔法媒體', 'HeyGen / D-ID', 'WSQ 學習單'],
+        summary: '以角色扮演方式與歷史科學家跨時空對話！透過因材網 AI 學伴完成訪談與事實查核，再串接多媒體生成工具打造會開口播報的 AI 虛擬科學家主播。',
+        workflow: '因材網 AI 學伴訪談腳本 ➔ Clipchamp 語音生成 ＋ Canva 魔法媒體肖像繪圖 ➔ HeyGen / D-ID 嘴型同步影片發表',
+        note: '提醒：目前 PDF 與 DOCX 內尚未貼附教學照片（可從 115/12/08 公開觀課相簿挑選補貼）。',
+        pending: false,
+        color: '#EDE9FE'
+      },
+      {
+        id: 'yeh',
+        teacher: '葉孟秀、呂效嫻 老師',
+        subject: '高中地理（多元選修）',
+        grade: '高一',
+        periods: '共 30 節課',
+        program: 'AIBook',
+        award: null,
+        title: '生活中的故事地圖：虛擬實境解謎',
+        cover: 'web_assets/docs/lesson_yeh.jpg',
+        pages: '7 頁',
+        pdf: '01-教案/葉孟秀-高一多元選修-生活中的故事地圖.pdf',
+        docx: null,
+        tags: ['Insta360', 'Makar VR', 'ChatGPT', 'A1.art', 'Canva', 'AR2VR'],
+        summary: '結合校園空間踏查、360 環景攝影與 VR 程式邏輯設計，學生運用 ChatGPT 發想故事架構、A1.art 生成虛擬角色形象，打造專屬的校園實境解謎密室逃脫！',
+        workflow: '觀摩自學 ➔ Insta360 拍攝校園環景 ➔ ChatGPT / A1.art 素材生成 ➔ Makar VR 邏輯實作 ➔ 密室逃脫成果發表',
+        note: '註：PDF 表頭標註為「114 年」教案設計模板，可配合 115/10/28 觀課與 115/10/30 密室逃脫照片一併呈現。',
+        pending: false,
+        color: '#E0F2FE'
+      },
+      {
+        id: 'sui',
+        teacher: '隋彩雲 老師',
+        subject: '國中客語',
+        grade: '待補充',
+        periods: '待補充',
+        program: 'AI導入教學',
+        award: null,
+        title: '（教案檔案與名稱待補件）',
+        cover: null,
+        pages: '待補',
+        pdf: null,
+        docx: null,
+        tags: ['待補件', '國中客語', 'AI導入教學'],
+        summary: '依《115學年度教師教案.xlsx》項次 5 記載，本案參與「AI導入教學」計畫，目前總表教案名稱欄為空白，且 01-教案 資料夾中尚未放入對應 PDF／DOCX 檔。',
+        workflow: '待教師提交教案後更新本卡片與數位工具串接說明。',
+        note: '來源：115學年度教師教案.xlsx 第 6 列。',
+        pending: true,
+        color: '#FEF3C7'
+      }
+    ];
+
+    const WS_GROUPS = [
+      {
+        id: 1,
+        label: 'Group 1',
+        short: '萬聖節熱潮',
+        title: '第一組：萬聖節熱潮與傳統 (Trending & Traditions)',
+        members: '組員座號：9、21、24、1、8',
+        source: '圖片 1 — 第一段',
+        cover: 'web_assets/docs/ws_g1.jpg',
+        pdf: '02-講義學習單/國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814 (3).pdf',
+        origFile: 'Halloween Excitement Takes over Twitter-814 (3).pdf',
+        pages: '2 頁',
+        vocab: ['trending topic 熱門話題', 'celebrate 慶祝', 'frightening 令人害怕的', 'humorous 幽默的'],
+        excerpt: '“Happy Halloween” is the Number One trending topic on Twitter today... children and adults celebrate the holiday by dressing in cute, frightening or humorous costumes.',
+        prompt: '跨組發表焦點：社群媒體熱潮（Trending Topic）如何讓傳統節慶迅速成為全球同步討論話題？'
+      },
+      {
+        id: 2,
+        label: 'Group 2',
+        short: '討糖與南瓜燈',
+        title: '第二組：討糖傳統與南瓜燈 (Trick-or-Treat & Pumpkins)',
+        members: '組員座號：7、14、17、20、25',
+        source: '圖片 1 — 第二段',
+        cover: 'web_assets/docs/ws_g2.jpg',
+        pdf: '02-講義學習單/國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814 (4).pdf',
+        origFile: 'Halloween Excitement Takes over Twitter-814 (4).pdf',
+        pages: '1 頁',
+        vocab: ['carry out 執行/進行', 'tradition 傳統', 'selfie 自拍', 'candidate 候選人'],
+        excerpt: 'Young people carry out the Trick-or-Treat tradition to get candy from neighbors. People also cut faces or designs into pumpkins and light them from inside.',
+        prompt: '跨組發表焦點：南瓜雕刻加入政治候選人元素，反映了節慶文化與時事的何種結合？'
+      },
+      {
+        id: 3,
+        label: 'Group 3',
+        short: '鬼怪與超英',
+        title: '第三組：傳統鬼怪與虛構角色裝扮 (Classic & Superhero Costumes)',
+        members: '組員座號：5、6、15、16、2',
+        source: '圖片 2',
+        cover: 'web_assets/docs/ws_g3.jpg',
+        pdf: '02-講義學習單/國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814.pdf',
+        origFile: 'Halloween Excitement Takes over Twitter-814.pdf',
+        pages: '1 頁',
+        vocab: ['honor 紀念/榮耀', 'zombie 殭屍', 'imaginary 虛構/想像的'],
+        excerpt: 'Since Halloween honors the dead, people often dress as ghosts or zombies. Many children like to dress as imaginary characters. Cinderella, Superman, Catwoman...',
+        prompt: '跨組發表焦點：為什麼小朋友特別喜歡在萬聖節扮演超級英雄或虛構角色？'
+      },
+      {
+        id: 4,
+        label: 'Group 4',
+        short: '新聞人物變裝',
+        title: '第四組：新聞人物與流行影視變裝 (News Figures & Celebrities)',
+        members: '組員座號：3、4、10、11、12',
+        source: '圖片 3 (IMG_2592.png)',
+        cover: 'web_assets/docs/ws_g4.jpg',
+        pdf: '02-講義學習單/國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814 (1).pdf',
+        origFile: 'Halloween Excitement Takes over Twitter-814 (1).pdf',
+        pages: '2 頁',
+        vocab: ['represent 代表', 'presidential 總統的', 'celebrity 名人', 'character 角色'],
+        excerpt: 'But many adults like to represent a person who has been in the news. For example, many dressed as presidential candidates Hillary Clinton and Donald Trump...',
+        prompt: '跨組發表焦點：大人扮演新聞或政治人物是否有諷刺、幽默或社會評論的意涵？'
+      },
+      {
+        id: 5,
+        label: 'Group 5',
+        short: '創意與 NASA',
+        title: '第五組：社群創意貼文與科學教育 (Social Media & NASA Pumpkin Star)',
+        members: '組員座號：2、13、18、19、23',
+        source: '圖片 4',
+        cover: 'web_assets/docs/ws_g5.jpg',
+        pdf: '02-講義學習單/國中英文 WSQ × 四學 5組分組閱讀講義 — Halloween Excitement Takes over Twitter-814 (2).pdf',
+        origFile: 'Halloween Excitement Takes over Twitter-814 (2).pdf',
+        pages: '2 頁',
+        vocab: ['post 發佈貼文', 'scary-looking 看起來嚇人的', 'educational 教育性的', 'agency 機構'],
+        excerpt: 'The singer Usher even posted a photo showing scary-looking doughnuts. But this year, some scientists made Halloween an educational holiday as well. NASA posted a video...',
+        prompt: '跨組發表焦點：NASA 藉萬聖節科普「pumpkin star」，展現了哪些跨領域創意行銷思維？'
+      }
+    ];
+
+    const SCORE_DATA = {
+      '203': {
+        label: '203 班',
+        preFirst: 55.7, postFirst: 68.9,
+        preLatest: 75.3, postLatest: 75.7,
+        preDone: '23 / 30 人', postDone: '22 / 30 人',
+        dateRange: '2026-06-12 ➔ 2026-06-17'
+      },
+      '209': {
+        label: '209 班',
+        preFirst: 46.1, postFirst: 62.9,
+        preLatest: 52.9, postLatest: 67.5,
+        preDone: '17 / 34 人', postDone: '22 / 35 人',
+        dateRange: '2026-06-09 ~ 06-20 ➔ 06-20 ~ 06-30'
+      }
+    };
+
+    const GACHA_CARDS = [
+      { tag: '📝 英語 AI 寫作', title: 'CoolEnglish AI 英文寫作助手', teacher: '章世宣《Festival Exhibition》', desc: '即時給予文法修訂、句構優化與詞彙建議，搭配篇章口說評測系統，大幅降低國中生英語導覽焦慮！', color: '#FEF3C7' },
+      { tag: '🤖 自主探究對話', title: '教育部因材網 AI 學伴', teacher: '陳維倫×盧群益《AI 虛擬主播》', desc: '設定角色扮演歷史科學家，用第一人稱接受學生訪談並轉寫口播稿，再由小組進行事實查核！', color: '#EDE9FE' },
+      { tag: '🎬 虛擬主播實作', title: 'Clipchamp ＋ Canva ＋ HeyGen', teacher: '陳維倫×盧群益 跨領域專題', desc: '文字轉語音＋魔法媒體生成科學家肖像＋嘴型同步合成影片，完整串接跨平台 AI 多媒體工作流！', color: '#E0F2FE' },
+      { tag: '🛡️ 批判思辨鷹架', title: 'AI 採納決策檢核表', teacher: '吳昕妍《The Little Prince》', desc: '要求學生先自行擬稿，再審查 AI 建議並逐條記錄「是否採納與原因」，擺脫複製貼上的惰性！', color: '#FFE4E6' },
+      { tag: '🔍 雙平台交叉審查', title: 'ChatGPT × Gemini 交叉比較', teacher: '陳曄《歷史探究與實作》', desc: '同時使用兩個 AI 擬定口述歷史訪網，由學生查核史實正確性與誘導式提問，落實史學思辨！', color: '#FEF3C7' },
+      { tag: '🥽 實境解謎 VR', title: 'Insta360 ＋ Makar VR ＋ A1.art', teacher: '葉孟秀×呂效嫻《生活中的故事地圖》', desc: '拍攝校園 360° 環景照片，結合 AI 角色與關卡視覺設計，打造可以親自闖關的密室逃脫！', color: '#CCFBF1' },
+      { tag: '💖 SEL × AI 寫作', title: 'ORID / 5W1H ＋ AI 小家教', teacher: '黃至渝團隊《岳陽樓記》', desc: '以經典古文結合社會情緒換位思考，讓 AI 小家教在寫作鷹架基礎上提供個別化修潤建議！', color: '#FFE4E6' },
+      { tag: '📐 數學視覺化', title: 'Desmos 數位繪圖探究', teacher: '葉正宏《指對數函數的圖形》', desc: '讓學生從描點畫圖進階到動態繪圖軟體操作，更精準探索參數變化對函數圖形的影響！', color: '#DCFCE7' },
+      { tag: '⚡ 智慧教室互動', title: 'HiTeach 即時派發與互評', teacher: '章世宣 公開觀課實戰', desc: '即時將各組 AI 產出成果投影展示、收集全班回饋與同儕互評，讓差異化教學更有感！', color: '#E0F2FE' },
+      { tag: '🧮 教師備課神器', title: '改題 Gem ＋ Markdown 轉 Word', teacher: '數學科雲世代 AI 研習', desc: '以自訂 Gemini Gem 進行段考素養改題，搭配 Streamlit 轉換工具快速排版成可編輯 Word 試卷！', color: '#EDE9FE' }
+    ];
+
+    const FOUR_STAGES = [
+      {
+        badge: 'STAGE 1 ・ SELF-LEARNING',
+        title: '🧑‍💻 課前自學：啟動先備知識與提問素養',
+        desc: '學生在進入 AI 工具前先透過文本閱讀、影片或軟體觀摩建立問題意識，避免無方向亂問 AI。',
+        examples: [
+          '📘 葉孟秀：觀摩學長姐 VR 作品、自學 Makar 操作',
+          '📖 吳昕妍：精讀《小王子》建立觀察與提問基礎',
+          '🏛️ 陳曄：課前蒐集家人基本求學背景資料',
+          '📝 黃至渝：因材網「生活常識」前測診斷弱點'
+        ]
+      },
+      {
+        badge: 'STAGE 2 ・ INTRA-GROUP LEARNING',
+        title: '🤝 組內共學：人機協作・批判審查・創意發想',
+        desc: '小組先擬定初稿，再以結構化 Prompt 引入 AI 輔助優化，並透過檢核表或雙平台交叉查核做出人類決策！',
+        examples: [
+          '🎭 陳維倫：用因材網 AI 學伴訪談科學家＋事實查核',
+          '🔍 陳曄：比較 ChatGPT 與 Gemini 訪網修正誘導提問',
+          '✅ 吳昕妍：填寫「AI 採納決策檢核表」記錄理由',
+          '🎃 章世宣：WSQ 分組精讀段落＋CoolEnglish AI 修訂'
+        ]
+      },
+      {
+        badge: 'STAGE 3 ・ INTER-GROUP LEARNING',
+        title: '🎤 組間互學：跨組發表・沙龍交流・同儕互評',
+        desc: '將各組與 AI 共創的成果搬上舞台或數位白板，透過接力拼圖發表與互評激盪更高層次的理解。',
+        examples: [
+          '🧩 章世宣：5 組接力發表拼出萬聖節報導完整結構',
+          '☕ 陳曄：「生命史沙龍」以 iPad 交流彼此家庭求學路',
+          '🎬 陳維倫：虛擬主播影片於 FigJam/Padlet 展示互評',
+          '🕵️ 葉孟秀：各組實境解謎 VR 密室逃脫互闖體驗'
+        ]
+      },
+      {
+        badge: 'STAGE 4 ・ TEACHER GUIDANCE',
+        title: '🧑‍🏫 教師導學：價值統整・倫理把關・數據回饋',
+        desc: '教師引導反思 AI 的局限、訪談與引用倫理，並運用前後測數據與即時回饋調整教學策略。',
+        examples: [
+          '💖 黃至渝：前後測成效比較（203 +13.2%、209 +16.8%）',
+          '🧭 章世宣：總結報導包裝策略與流行文化結構',
+          '🛡️ 陳曄：強調口述訪談尊重、同理與史實倫理',
+          '📐 葉正宏：課前議課預期軟體難點，動態示範 Desmos'
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '【跨校獲獎教案】黃至渝老師團隊榮獲「115年教育部推動教育AI及數位學習績優教案」的作品，是結合哪一篇經典古文與 SEL 換位思考？',
+        options: ['▲ 〈桃花源記〉', '◆ 〈岳陽樓記〉', '● 〈醉翁亭記〉', '■ 〈師說〉'],
+        ans: 1,
+        explain: '黃至渝團隊以〈岳陽樓記〉扣合 115 學測情意題「換位思考」，結合 ORID、5W1H 與 AI 小家教打造 62 頁完整教案！'
+      },
+      {
+        q: '【防複製貼上策略】吳昕妍老師在《The Little Prince》教案中，設計了什麼工具讓學生從 AI 的被動接收者轉為「主導與評估者」？',
+        options: ['▲ AI 採納決策檢核表（決定是否採納及原因）', '◆ 禁止使用任何數位裝置', '● 請 AI 直接寫完整篇報告', '■ 隨機抽籤決定段落'],
+        ans: 0,
+        explain: '要求學生先小組擬稿、再評估 AI 建議並寫下採納與否的理由，正是高階批判思考與 AI 素養的核心！'
+      },
+      {
+        q: '【跨平台工作流】陳維倫、盧群益老師的《AI 虛擬主播實作》教案，第一階段是運用哪一個平台進行「科學家角色扮演訪談」？',
+        options: ['▲ Excel 樞紐分析', '◆ 教育部因材網 AI 學伴', '● Google 表單測驗', '■ 小畫家手繪'],
+        ans: 1,
+        explain: '學生用 OpenID 登入教育部因材網 AI 學伴訪談科學家，再串接 Clipchamp 語音、Canva 繪圖與 HeyGen/D-ID 合成虛擬主播！'
+      },
+      {
+        q: '【實證成長數據】根據黃至渝老師 209 班的因材網「生活常識」匿名統計，首次節點平均答對率從前測 46.1% 進步到後測多少？',
+        options: ['▲ 48.0%（+1.9%）', '◆ 51.5%（+5.4%）', '● 62.9%（+16.8%）', '■ 95.0%（+48.9%）'],
+        ans: 2,
+        explain: '209 班首次節點平均答對率由 46.1% 躍升至 62.9%（+16.8%），203 班也從 55.7% 提升至 68.9%（+13.2%）！'
+      },
+      {
+        q: '【雙 AI 交叉審查】陳曄老師在高二歷史《我的家人與他／她的求學路》教案中，讓學生同時使用哪兩個 AI 進行訪網交叉比較？',
+        options: ['▲ ChatGPT 與 Gemini', '◆ Word 與 PowerPoint', '● Google Maps 與 YouTube', '■ Kahoot 與 Slido'],
+        ans: 0,
+        explain: '透過 ChatGPT 與 Gemini 雙平台交叉審查史實與誘導式提問，完美示範「AI 輔助探究，而非取代思考」！'
+      }
+    ];
+
+    // ================= STATE =================
+    let points = 0;
+    let lessonFilter = 'ALL';
+    let galleryCat = 'ALL';
+    let galleryView = 'photos';
+    let currentLightboxList = [];
+    let currentLightboxIdx = 0;
+    let curQ = 0;
+    let quizAnswered = false;
+    let toastTimer = null;
+
+    // ================= HUD & TOAST =================
+    function getRank(p) {
+      if (p >= 100) return '🏆 AI 創新領航員';
+      if (p >= 50) return '🚀 素養命題先鋒';
+      if (p >= 20) return '⚡ 數位共學達人';
+      return '🌱 AI 探索新手';
+    }
+    function addPoints(amt, msg) {
+      points += amt;
+      document.getElementById('hudPoints').textContent = points;
+      const r = getRank(points);
+      document.getElementById('hudRank').textContent = r;
+      document.getElementById('modalPts').textContent = points;
+      document.getElementById('modalRank').textContent = r;
+      if (msg) showToast(msg);
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function openRankModal() { document.getElementById('rankModal').classList.add('open'); }
+    function openPrivacyModal() { document.getElementById('privacyModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function jumpToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+    // ================= HERO COLLAGE =================
+    let activeHeroEv = 'ev17';
+    function selectHeroSlide(el) {
+      document.querySelectorAll('.collage-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('heroMainImg').src = el.src;
+      document.getElementById('heroCaption').textContent = el.dataset.cap;
+      activeHeroEv = el.dataset.ev;
+      addPoints(1);
+    }
+    function openHeroLightbox() {
+      const src = document.getElementById('heroMainImg').getAttribute('src');
+      const photos = MANIFEST.photos.filter(p => p.evId === activeHeroEv);
+      const idx = Math.max(0, photos.findIndex(p => p.src === src));
+      openLightboxList(photos, idx);
+    }
+
+    // ================= SECTION 1: LESSONS =================
+    function filterLessons(f, btn) {
+      lessonFilter = f;
+      document.querySelectorAll('#lessonFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderLessons();
+      addPoints(2);
+    }
+    function renderLessons() {
+      const kw = (document.getElementById('lessonSearch').value || '').trim().toLowerCase();
+      const filtered = LESSONS.filter(l => {
+        const matchFilter =
+          lessonFilter === 'ALL' ||
+          (lessonFilter === 'AWARD' && l.award) ||
+          l.program === lessonFilter;
+        const hay = (l.teacher + l.subject + l.title + l.program + l.tags.join(' ') + l.summary).toLowerCase();
+        return matchFilter && (!kw || hay.includes(kw));
+      });
+      const grid = document.getElementById('lessonsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:2.5rem; background:#fff; border:3px dashed var(--dark); border-radius:20px; font-weight:800;">😅 找不到符合條件的教案，試試其他關鍵字吧！</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(l => `
+        <article class="lesson-card ${l.pending ? 'pending' : ''}">
+          <div class="lesson-cover-wrap" onclick="openLessonModal('${l.id}')" style="background:${l.color};">
+            ${l.cover
+              ? `<img src="${l.cover}" alt="${l.title}" loading="lazy" />`
+              : `<div style="text-align:center; padding:1.5rem;">
+                  <div style="font-size:3.2rem;">⏳</div>
+                  <div style="font-weight:900; font-size:1.05rem; margin-top:0.35rem; color:#92400E;">教案檔案待補件</div>
+                  <div style="font-size:0.8rem; color:#B45309; font-weight:700;">依據 115 總表項次 5 列管</div>
+                </div>`
+            }
+            ${l.award ? `<span class="badge-award">${l.award}</span>` : ''}
+            <span class="badge-pages">${l.pages}</span>
+          </div>
+          <div class="lesson-body">
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem;">
+              <span class="chip" style="background:${l.color}; font-size:0.72rem; padding:0.12rem 0.55rem;">${l.program}</span>
+              <span class="lesson-meta" style="margin-bottom:0;">${l.subject} ・ ${l.periods}</span>
+            </div>
+            <h3>${l.title}</h3>
+            <div class="lesson-teacher">👩‍🏫 ${l.teacher}</div>
+            <p class="lesson-desc">${l.summary.slice(0, 88)}${l.summary.length > 88 ? '…' : ''}</p>
+            <div class="chip-row">
+              ${l.tags.slice(0, 4).map(t => `<span class="chip ${l.pending ? 'chip-warn' : ''}">${t}</span>`).join('')}
+            </div>
+            <div class="lesson-actions">
+              <button class="btn-pop btn-primary btn-sm" onclick="openLessonModal('${l.id}')">🔍 教案摘要</button>
+              ${l.pdf ? `<a class="btn-pop btn-secondary btn-sm" href="${encodeURI(l.pdf)}" target="_blank">📄 開啟 PDF</a>` : ''}
+              ${l.docx ? `<a class="btn-pop btn-blue btn-sm" href="${encodeURI(l.docx)}" target="_blank">📝 DOCX</a>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    function openLessonModal(id) {
+      const l = LESSONS.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('lessonModalContent').innerHTML = `
+        <span class="sec-badge" style="background:${l.color};">${l.program}</span>
+        ${l.award ? `<span class="sec-badge" style="background:var(--gold); margin-left:0.4rem;">${l.award}</span>` : ''}
+        <h2 style="font-size:1.45rem; font-weight:900; margin:0.45rem 0 0.7rem;">${l.title}</h2>
+        <div class="modal-detail-grid">
+          <div>
+            ${l.cover
+              ? `<img src="${l.cover}" alt="${l.title}" />`
+              : `<div style="height:240px; background:#FEF3C7; border:3px dashed var(--dark); border-radius:16px; display:flex; align-items:center; justify-content:center; flex-direction:column; font-weight:900;">
+                  <div style="font-size:3rem;">⏳</div><div>教案待補件</div>
+                </div>`
+            }
+            <div style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
+              ${l.pdf ? `<a class="btn-pop btn-primary btn-sm" style="justify-content:center;" href="${encodeURI(l.pdf)}" target="_blank">📄 開啟完整 PDF（${l.pages}）</a>` : ''}
+              ${l.docx ? `<a class="btn-pop btn-blue btn-sm" style="justify-content:center;" href="${encodeURI(l.docx)}" target="_blank">📝 開啟可編輯 DOCX</a>` : ''}
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.92rem;">
+            <div><strong>👩‍🏫 設計教師：</strong>${l.teacher}</div>
+            <div><strong>📘 學科／年級：</strong>${l.subject} ／ ${l.grade}</div>
+            <div><strong>⏱️ 總節數：</strong>${l.periods}</div>
+            <div style="background:#F8FAFC; border:2px solid var(--dark); border-radius:14px; padding:0.85rem;">
+              <strong>💡 設計理念摘要</strong><br>${l.summary}
+            </div>
+            <div style="background:var(--blue-light); border:2px solid var(--dark); border-radius:14px; padding:0.85rem;">
+              <strong>🔄 教學與 AI 串接流程</strong><br>${l.workflow}
+            </div>
+            <div class="chip-row" style="margin-bottom:0;">
+              ${l.tags.map(t => `<span class="chip chip-pink">${t}</span>`).join('')}
+            </div>
+            ${l.note ? `<div style="background:#FFFBEB; border:2px dashed #D97706; border-radius:12px; padding:0.65rem 0.85rem; font-size:0.82rem; color:#92400E; font-weight:700;">ℹ️ ${l.note}</div>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById('lessonModal').classList.add('open');
+      addPoints(4, '📚 閱讀教案摘要！獲得 +4 探索點數！');
+    }
+
+    // ================= SECTION 2: WORKSHEETS & DASHBOARD =================
+    function switchWsTab(which) {
+      document.getElementById('tabWsEng').classList.toggle('active', which === 'eng');
+      document.getElementById('tabWsChi').classList.toggle('active', which === 'chi');
+      document.getElementById('panelWsEng').classList.toggle('active', which === 'eng');
+      document.getElementById('panelWsChi').classList.toggle('active', which === 'chi');
+      addPoints(2);
+    }
+
+    function renderGroupTabs(activeId = 1) {
+      document.getElementById('groupTabs').innerHTML = WS_GROUPS.map(g => `
+        <button class="g-tab ${g.id === activeId ? 'active' : ''}" onclick="selectWsGroup(${g.id})">
+          ${g.label}<span>${g.short}</span>
+        </button>
+      `).join('');
+      const g = WS_GROUPS.find(x => x.id === activeId);
+      document.getElementById('groupDetail').innerHTML = `
+        <div class="group-preview" onclick="openSingleImgLightbox('${g.cover}','${g.title}','${g.origFile}（共 ${g.pages}）')">
+          <img src="${g.cover}" alt="${g.title}" />
+          <p style="text-align:center; font-size:0.8rem; font-weight:800; color:var(--slate); margin-top:0.45rem;">🔍 點擊放大預覽第 1 頁（共 ${g.pages}）</p>
+        </div>
+        <div class="group-info">
+          <span class="sec-badge" style="background:var(--gold);">${g.label}・${g.source}</span>
+          <h3>${g.title}</h3>
+          <p style="font-size:0.88rem; font-weight:800; color:var(--purple);">${g.members}</p>
+          <div class="excerpt-box">${g.excerpt}</div>
+          <div style="margin-bottom:0.8rem;">
+            <strong style="font-size:0.88rem;">🔑 Key Vocabulary 關鍵字彙：</strong>
+            <div class="chip-row" style="margin-top:0.35rem; margin-bottom:0;">
+              ${g.vocab.map(v => `<span class="chip chip-blue">${v}</span>`).join('')}
+            </div>
+          </div>
+          <div style="background:var(--green-light); border:2px solid var(--dark); border-radius:14px; padding:0.85rem; font-size:0.88rem; font-weight:700;">
+            💬 ${g.prompt}
+          </div>
+          <div class="filename-note">對應原始檔名：<code>${g.origFile}</code></div>
+          <a class="btn-pop btn-pink btn-sm" href="${encodeURI(g.pdf)}" target="_blank">📄 開啟 ${g.label} 學習單 PDF</a>
+        </div>
+      `;
+    }
+    function selectWsGroup(id) {
+      renderGroupTabs(id);
+      addPoints(2);
+    }
+
+    function renderDashboard(cls = 'ALL', btn = null) {
+      if (btn) {
+        document.querySelectorAll('#classFilterGroup .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        addPoints(2);
+      }
+      const keys = cls === 'ALL' ? ['203', '209'] : [cls];
+      document.getElementById('chartTitle').textContent =
+        cls === 'ALL' ? '📊 兩班「首次」與「最近一次」節點平均答對率比較' : `📊 ${cls} 班前測 vs 後測節點平均答對率`;
+
+      // Build clean SVG grouped bar chart
+      const W = 560, H = 260, padL = 48, padB = 46, padT = 26, padR = 20;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const groups = [];
+      keys.forEach(k => {
+        const d = SCORE_DATA[k];
+        groups.push({ name: `${k} 首次`, pre: d.preFirst, post: d.postFirst });
+        groups.push({ name: `${k} 最近`, pre: d.preLatest, post: d.postLatest });
+      });
+      const slotW = plotW / groups.length;
+      const barW = Math.min(38, slotW * 0.3);
+
+      let gridLines = '';
+      [0, 25, 50, 75, 100].forEach(val => {
+        const y = padT + plotH - (val / 100) * plotH;
+        gridLines += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#334155" stroke-dasharray="4 4" />`;
+        gridLines += `<text x="${padL - 8}" y="${y + 4}" fill="#94A3B8" font-size="13" font-weight="700" text-anchor="end">${val}%</text>`;
+      });
+
+      let bars = '';
+      groups.forEach((g, idx) => {
+        const cx = padL + slotW * idx + slotW / 2;
+        const hPre = (g.pre / 100) * plotH;
+        const hPost = (g.post / 100) * plotH;
+        const xPre = cx - barW - 4;
+        const xPost = cx + 4;
+        const yPre = padT + plotH - hPre;
+        const yPost = padT + plotH - hPost;
+        const diff = (g.post - g.pre).toFixed(1);
+        bars += `
+          <rect x="${xPre}" y="${yPre}" width="${barW}" height="${hPre}" rx="6" fill="#00A8E8" stroke="#fff" stroke-width="1.5"/>
+          <text x="${xPre + barW/2}" y="${yPre - 6}" fill="#BAE6FD" font-size="12.5" font-weight="900" text-anchor="middle">${g.pre}%</text>
+          <rect x="${xPost}" y="${yPost}" width="${barW}" height="${hPost}" rx="6" fill="#06D6A0" stroke="#fff" stroke-width="1.5"/>
+          <text x="${xPost + barW/2}" y="${yPost - 6}" fill="#A7F3D0" font-size="12.5" font-weight="900" text-anchor="middle">${g.post}%</text>
+          <text x="${cx}" y="${H - 22}" fill="#F8FAFC" font-size="13.5" font-weight="900" text-anchor="middle">${g.name}</text>
+          <text x="${cx}" y="${H - 4}" fill="#FDE047" font-size="12" font-weight="900" text-anchor="middle">+${diff}%</text>
+        `;
+      });
+
+      document.getElementById('svgChartBox').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+          ${gridLines}
+          ${bars}
+        </svg>
+        <div style="display:flex; gap:1rem; justify-content:center; margin-top:0.5rem; font-size:0.8rem; font-weight:800;">
+          <span><span style="display:inline-block;width:12px;height:12px;background:#00A8E8;border-radius:3px;vertical-align:middle;margin-right:5px;"></span>前測</span>
+          <span><span style="display:inline-block;width:12px;height:12px;background:#06D6A0;border-radius:3px;vertical-align:middle;margin-right:5px;"></span>後測</span>
+        </div>
+      `;
+
+      document.getElementById('scoreSideCards').innerHTML = keys.map(k => {
+        const d = SCORE_DATA[k];
+        const diffFirst = (d.postFirst - d.preFirst).toFixed(1);
+        return `
+          <div class="score-kpi-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+              <h4 style="margin:0;">🏫 ${d.label} 學習成效</h4>
+              <span class="chip chip-green" style="background:#06D6A0;">首次 +${diffFirst}%</span>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>前測（首次）</span><span>${d.preFirst}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${d.preFirst}%; background:#00A8E8;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>後測（首次）</span><span>${d.postFirst}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${d.postFirst}%; background:#06D6A0;"></div></div>
+            </div>
+            <div style="font-size:0.78rem; color:var(--slate); font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; margin-top:0.5rem;">
+              <span>作答：${d.preDone} → ${d.postDone}</span>
+              <span>📅 ${d.dateRange}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= SECTION 3: GACHA & 4-LEARNING =================
+    let gachaSpinning = false;
+    function spinGacha() {
+      if (gachaSpinning) return;
+      gachaSpinning = true;
+      const m = document.getElementById('gachaMachine');
+      const k = document.getElementById('gachaKnob');
+      m.classList.add('shaking');
+      k.classList.add('turning');
+      setTimeout(() => {
+        m.classList.remove('shaking');
+        k.classList.remove('turning');
+        const card = GACHA_CARDS[Math.floor(Math.random() * GACHA_CARDS.length)];
+        document.getElementById('gachaResult').innerHTML = `
+          <span class="sec-badge" style="background:${card.color}; align-self:flex-start;">${card.tag}</span>
+          <h4 style="font-size:1.38rem; font-weight:900; margin:0.3rem 0;">${card.title}</h4>
+          <div style="font-size:0.9rem; font-weight:800; color:var(--purple); margin-bottom:0.45rem;">實戰來源：${card.teacher}</div>
+          <p style="font-size:0.96rem; color:var(--slate); font-weight:600; line-height:1.65;">${card.desc}</p>
+        `;
+        addPoints(5, '🎰 扭出 AI 教學神器卡！獲得 +5 探索點數！');
+        gachaSpinning = false;
+      }, 750);
+    }
+
+    function switchFour(idx, btn) {
+      document.querySelectorAll('.four-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = FOUR_STAGES[idx];
+      document.getElementById('fourOutput').innerHTML = `
+        <span class="sec-badge" style="background:#E0F2FE;">${d.badge}</span>
+        <h4 style="font-size:1.08rem; font-weight:900; margin:0.35rem 0;">${d.title}</h4>
+        <p style="font-size:0.86rem; color:var(--slate); font-weight:600; margin-bottom:0.65rem;">${d.desc}</p>
+        <div class="chip-row" style="margin-bottom:0;">
+          ${d.examples.map(e => `<span class="chip">${e}</span>`).join('')}
+        </div>
+      `;
+      if (btn) addPoints(2);
+    }
+
+    // ================= SECTION 4: GALLERY =================
+    const CAT_COLORS = {
+      C1: '#FFE4E6', C2: '#FEF3C7', C3: '#E0F2FE',
+      C4: '#EDE9FE', C5: '#FCE7F3', C6: '#CCFBF1', C7: '#DCFCE7'
+    };
+
+    function populateEventSelect() {
+      const sel = document.getElementById('eventSelect');
+      const current = sel.value;
+      const evs = MANIFEST.events.filter(e => galleryCat === 'ALL' || e.cat === galleryCat);
+      sel.innerHTML = `<option value="ALL">📅 全部活動場次（${evs.length} 場）</option>` +
+        evs.map(e => `<option value="${e.id}">[${e.date}] ${e.title} (${e.uniquePhotoCount}張)</option>`).join('');
+      if (evs.some(e => e.id === current)) sel.value = current;
+    }
+
+    function jumpGalleryCat(cat) {
+      galleryCat = cat;
+      document.querySelectorAll('#galleryCatFilters .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      populateEventSelect();
+      document.getElementById('eventSelect').value = 'ALL';
+      renderGalleryArea();
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+      addPoints(2);
+    }
+
+    function filterGalleryCat(cat, btn) {
+      galleryCat = cat;
+      document.querySelectorAll('#galleryCatFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      populateEventSelect();
+      document.getElementById('eventSelect').value = 'ALL';
+      renderGalleryArea();
+      addPoints(2);
+    }
+
+    function switchGalleryView(view) {
+      galleryView = view;
+      document.getElementById('viewPhotosBtn').classList.toggle('active', view === 'photos');
+      document.getElementById('viewAlbumsBtn').classList.toggle('active', view === 'albums');
+      renderGalleryArea();
+      addPoints(2);
+    }
+
+    function openEventPhotos(evId) {
+      const ev = MANIFEST.events.find(e => e.id === evId);
+      if (!ev) return;
+      galleryCat = 'ALL';
+      document.querySelectorAll('#galleryCatFilters .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'ALL'));
+      populateEventSelect();
+      document.getElementById('eventSelect').value = evId;
+      switchGalleryView('photos');
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderGalleryArea() {
+      const evFilter = document.getElementById('eventSelect').value;
+      const kw = (document.getElementById('gallerySearch').value || '').trim().toLowerCase();
+      const box = document.getElementById('galleryContainer');
+
+      if (galleryView === 'albums') {
+        const evs = MANIFEST.events.filter(e => {
+          const okCat = galleryCat === 'ALL' || e.cat === galleryCat;
+          const okEv = evFilter === 'ALL' || e.id === evFilter;
+          const okKw = !kw || (e.title + e.desc + e.date + e.catLabel).toLowerCase().includes(kw);
+          return okCat && okEv && okKw;
+        });
+        box.innerHTML = `<div class="albums-grid">` + evs.map(e => `
+          <div class="album-card">
+            <div class="photo-thumb-wrap" onclick="openEventPhotos('${e.id}')">
+              <img src="${e.cover}" alt="${e.title}" loading="lazy" />
+              <span class="cat-pill" style="background:${CAT_COLORS[e.cat] || '#fff'};">${e.catLabel}</span>
+              <span class="date-pill">${e.date}</span>
+            </div>
+            <div class="photo-body">
+              <div>
+                <h4>${e.title}</h4>
+                <p>${e.desc}</p>
+                <div class="album-stats">
+                  <span class="chip chip-blue">📷 原始 ${e.uniquePhotoCount} 張</span>
+                  ${e.videoCount ? `<span class="chip chip-pink">🎬 影片 ${e.videoCount} 支</span>` : ''}
+                  <span class="chip chip-green">✨ 精選 ${e.sampledCount} 張</span>
+                </div>
+              </div>
+              <button class="btn-pop btn-primary btn-sm" onclick="openEventPhotos('${e.id}')">🖼️ 瀏覽活動照片</button>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+        return;
+      }
+
+      const photos = MANIFEST.photos.filter(p => {
+        const okCat = galleryCat === 'ALL' || p.cat === galleryCat;
+        const okEv = evFilter === 'ALL' || p.evId === evFilter;
+        const okKw = !kw || (p.title + p.desc + p.date + p.catLabel + p.origName).toLowerCase().includes(kw);
+        return okCat && okEv && okKw;
+      });
+
+      if (!photos.length) {
+        box.innerHTML = '<div style="text-align:center; padding:2.5rem; background:#fff; border:3px dashed var(--dark); border-radius:20px; font-weight:800;">😅 沒有符合條件的照片，試試切換篩選條件！</div>';
+        return;
+      }
+
+      window.__visiblePhotos = photos;
+      box.innerHTML = `<div class="gallery-grid">` + photos.map((p, idx) => `
+        <div class="photo-card" onclick="openLightboxList(window.__visiblePhotos, ${idx})">
+          <div class="photo-thumb-wrap">
+            <img src="${p.src}" alt="${p.title}" loading="lazy" />
+            <span class="cat-pill" style="background:${CAT_COLORS[p.cat] || '#fff'};">${p.catLabel}</span>
+            <span class="date-pill">${p.date}</span>
+          </div>
+          <div class="photo-body">
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+          </div>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    // ================= LIGHTBOX =================
+    function openLightboxList(list, idx) {
+      currentLightboxList = list;
+      currentLightboxIdx = idx;
+      updateLightboxUI();
+      document.getElementById('lightbox').classList.add('open');
+      addPoints(2);
+    }
+    function openSingleImgLightbox(src, title, desc) {
+      openLightboxList([{ src, title, desc, date: '', origName: '' }], 0);
+    }
+    function updateLightboxUI() {
+      const p = currentLightboxList[currentLightboxIdx];
+      document.getElementById('lbImg').src = p.src;
+      document.getElementById('lbTitle').textContent = (p.date ? `[${p.date}] ` : '') + p.title;
+      document.getElementById('lbDesc').textContent = p.desc + (p.origName ? `（${p.origName}）` : '');
+      document.getElementById('lbCounter').textContent = `${currentLightboxIdx + 1} / ${currentLightboxList.length}`;
+      const showNav = currentLightboxList.length > 1;
+      document.getElementById('lbPrev').style.display = showNav ? 'block' : 'none';
+      document.getElementById('lbNext').style.display = showNav ? 'block' : 'none';
+    }
+    function stepLightbox(dir) {
+      if (currentLightboxList.length <= 1) return;
+      currentLightboxIdx = (currentLightboxIdx + dir + currentLightboxList.length) % currentLightboxList.length;
+      updateLightboxUI();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('lightbox');
+        closeModal('lessonModal');
+        closeModal('rankModal');
+        closeModal('privacyModal');
+      } else if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
+
+    // ================= KAHOOT QUIZ =================
+    function loadQuestion() {
+      quizAnswered = false;
+      const q = QUIZ_QUESTIONS[curQ];
+      document.getElementById('qIndex').textContent = curQ + 1;
+      document.getElementById('quizQuestion').textContent = q.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('nextQBtn').style.display = 'none';
+      const cls = ['k-red', 'k-blue', 'k-yellow', 'k-green'];
+      document.getElementById('quizOptions').innerHTML = q.options.map((o, i) => `
+        <button class="k-btn ${cls[i]}" onclick="checkAnswer(${i}, this)">${o}</button>
+      `).join('');
+    }
+    function checkAnswer(idx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = QUIZ_QUESTIONS[curQ];
+      const fb = document.getElementById('quizFeedback');
+      if (idx === q.ans) {
+        fb.style.color = '#4ADE80';
+        fb.textContent = '🎉 答對了！' + q.explain;
+        btn.style.outline = '4px solid #FEF08A';
+        addPoints(10, '🏆 Kahoot 答對啦！獲得 +10 探索點數！');
+      } else {
+        fb.style.color = '#FCA5A5';
+        fb.textContent = '💡 差一點點！正確答案是：' + q.options[q.ans] + ' — ' + q.explain;
+      }
+      const nextBtn = document.getElementById('nextQBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = curQ < QUIZ_QUESTIONS.length - 1 ? '下一題 ➡️' : '🔄 重新挑戰一次';
+    }
+    function nextQuestion() {
+      curQ = (curQ + 1) % QUIZ_QUESTIONS.length;
+      loadQuestion();
+    }
+
+    // ================= INIT =================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLessons();
+      renderGroupTabs(1);
+      renderDashboard('ALL');
+      switchFour(0, null);
+      populateEventSelect();
+      renderGalleryArea();
+      loadQuestion();
+    });
+  </script>
+</body>
+</html>

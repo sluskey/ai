@@ -1,0 +1,14 @@
+# Ignore raw 2GB photos/videos folder & sensitive PII files
+03-照片/
+02-講義學習單/*.xlsx
+
+# Ignore OS / camera sidecars & heavy media
+Thumbs.db
+*.aae
+*.AAE
+*.heic
+*.HEIC
+*.mov
+*.MOV
+*.mp4
+*.MP4
