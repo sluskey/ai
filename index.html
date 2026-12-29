@@ -1491,7 +1491,7 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1120px) {
       .seven-buttons-grid { grid-template-columns: repeat(4, 1fr); }
-      .hero, .interactive-duo, .dash-grid, .group-detail { grid-template-columns: 1fr; }
+      .hero, .interactive-duo, .dash-grid, .group-detail, .video-cinema-grid { grid-template-columns: 1fr !important; }
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
@@ -1519,6 +1519,7 @@
     </a>
     <nav class="nav-links">
       <a href="115錦和AI教學成果簡報版.html" style="background:#FFE4E6; border:2px solid var(--dark);">📽️ 成果簡報</a>
+      <a href="#video-showcase">🎬 精華影片</a>
       <a href="#lessons">📚 教案成果</a>
       <a href="#worksheets">📝 講義與數據</a>
       <a href="#interactive">🎰 AI 扭蛋</a>
@@ -1646,6 +1647,29 @@
       <div>
         <div class="stat-num">906+</div>
         <div class="stat-label">不重複照片・21 支影片</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIDEO SHOWCASE (30s HIGHLIGHTS) ================= -->
+  <section class="section" id="video-showcase" style="margin-bottom:3.4rem;">
+    <div style="background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%); border:4px solid var(--dark); border-radius:28px; box-shadow:10px 10px 0 var(--blue); padding:1.8rem 2rem; color:#fff; display:grid; grid-template-columns:1.25fr 0.75fr; gap:2rem; align-items:center;" class="video-cinema-grid">
+      <div>
+        <video controls playsinline preload="metadata" poster="web_assets/photos/ev17_2.jpg" style="width:100%; border-radius:18px; border:3px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,0.45); background:#000; display:block;" onplay="addPoints(5,'🎬 觀賞 30 秒精華影片！獲得 +5 探索點數！')">
+          <source src="web_assets/ai_highlights_30s.mp4" type="video/mp4" />
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.85rem;">
+        <span class="sec-badge" style="background:var(--gold); color:var(--dark); align-self:flex-start;">🎬 30 SECONDS HIGHLIGHTS</span>
+        <h2 style="font-size:clamp(1.45rem,2.4vw,2rem); font-weight:900; color:#FEF08A; line-height:1.25;">30 秒帶看！<br>錦和 AI 教學精華影片</h2>
+        <p style="font-size:0.98rem; color:#CBD5E1; font-weight:600; line-height:1.7;">
+          依據 10 頁成果簡報精華濃縮，採用<strong style="color:#fff;">人物聚焦放大運鏡</strong>與精簡字幕，搭配 <strong style="color:#fff;">120 BPM 輕快配樂</strong>，快速掌握 115 學年度師生共學亮點！
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.25rem;">
+          <a href="web_assets/ai_highlights_30s.mp4" download="115錦和AI教學成果_30秒精華.mp4" class="btn-pop btn-primary btn-sm">📥 下載影片 MP4</a>
+          <a href="115錦和AI教學成果簡報版.html" class="btn-pop btn-pink btn-sm">📽️ 看完整 10 頁簡報</a>
+        </div>
       </div>
     </div>
   </section>
