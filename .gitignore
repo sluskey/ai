@@ -12,3 +12,4 @@ Thumbs.db
 *.MOV
 *.mp4
 *.MP4
+!web_assets/ai_highlights_30s.mp4
